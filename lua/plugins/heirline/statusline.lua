@@ -11,11 +11,19 @@ local _redraw_stl_opts = { statusline = true, flush = true }
 local reg_recording = vim.fn.reg_recording
 local mode_colors = colors.mode_colors
 
--- Redraw statusline immediately on ModeChanged
+-- Schedule statusline redraw on ModeChanged (coalesced): calling nvim__redraw
+-- synchronously while Neovim is transiently in Normal mode inside `norm!`
+-- (e.g. Snacks picker preview's `norm! zzze`) clamps an Insert-mode cursor left by 1.
+local mode_redraw_pending = false
 api.nvim_create_autocmd('ModeChanged', {
   group = api.nvim_create_augroup('HeirlineMode', { clear = true }),
   callback = function()
-    pcall(nvim_redraw, _redraw_stl_opts)
+    if mode_redraw_pending then return end
+    mode_redraw_pending = true
+    vim.schedule(function()
+      mode_redraw_pending = false
+      pcall(nvim_redraw, _redraw_stl_opts)
+    end)
   end
 })
 

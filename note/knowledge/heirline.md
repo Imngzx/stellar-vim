@@ -25,7 +25,7 @@ Disabled for floating windows, unnamed unmodified normal buffers, `buftype` `nof
 ## Refresh Behavior
 
 - The clock string is cached and refreshed at each minute boundary by a `vim.async` loop.
-- Mode is read live via `nvim_get_mode().mode` inside `ViMode` (`update` invalidates cache whenever the mode string changes) and flushed immediately on `ModeChanged` via `nvim__redraw`; `which-key`'s `defer` hook in `lua/plugins/core/tool.lua` also flushes the statusline before `which-key` blocks in `getcharstr()` for visual/operator-pending modes.
+- Mode is read live via `nvim_get_mode().mode` inside `ViMode` (`update` invalidates cache whenever the mode string changes) and flushed on `ModeChanged` via a coalesced `vim.schedule` `nvim__redraw` (deferring avoids redrawing mid-`norm!` in background windows, which clamps Insert-mode cursors); `which-key`'s `defer` hook in `lua/plugins/core/tool.lua` still flushes synchronously before `which-key` blocks in `getcharstr()` for visual/operator-pending modes.
 - Macro recording register is cached on `RecordingEnter` and cleared on `RecordingLeave`.
 - LSP client labels are cached per buffer and invalidated on `LspAttach`/`LspDetach`.
 - Tabline redraws are scheduled on buffer add/delete/enter, tab enter/close, `DiagnosticChanged`, `VimEnter`, and `UIEnter`. Per-buffer state tables are reused but recomputed on every render.
