@@ -1,4 +1,55 @@
 -- [Key note] Load on VeryLazy
+-- One-shot public-API setup shared between flash-any's Resonance build hook
+-- (runs only on install/update) and config (runs on VeryLazy).
+local flash_any_initialized = false
+local function setup_flash_any()
+  if flash_any_initialized then return end
+  require('flash-any').setup({
+    char = true,
+    sources = {
+      { name = 'pinyin', fuzzy = true },
+      { name = 'japanese', matcher = 'initial' },
+      'latin',
+      {
+        matcher = 'prefix',
+        fallback = true,
+        data = {
+          ['，'] = ',',
+          ['。'] = '.',
+          ['、'] = '\\',
+          ['；'] = ';',
+          ['：'] = ':',
+          ['！'] = '!',
+          ['？'] = '?',
+          ['（'] = '(',
+          ['）'] = ')',
+          ['【'] = '[',
+          ['】'] = ']',
+          ['「'] = '[',
+          ['」'] = ']',
+          ['『'] = '{',
+          ['』'] = '}',
+          ['《'] = '<',
+          ['》'] = '>',
+          ['“'] = '"',
+          ['”'] = '"',
+          ['‘'] = "'",
+          ['’'] = "'",
+          ['——'] = '--',
+          ['……'] = '...',
+          ['～'] = '~',
+          ['·'] = '`',
+          ['→'] = '->',
+          ['←'] = '<-',
+          ['⇒'] = '=>',
+        },
+      },
+    },
+  })
+  -- Set after setup() succeeds so a failed build-time attempt can retry on VeryLazy.
+  flash_any_initialized = true
+end
+
 return {
   {
     'https://github.com/dirichy/imselect.nvim',
@@ -279,6 +330,17 @@ return {
       -- 'https://github.com/dirichy/flash-any-nerdfont.nvim',
     },
     version = 'main',
+    -- Resonance `lazy = true` keeps `keys`/`cmd` triggers and adds `VeryLazy`
+    -- as a fallback so `char = true` wraps f/F/t/T right after UIEnter without
+    -- hurting startup time.
+    lazy = true,
+    build = function()
+      local pkgs = { 'flash.nvim', 'flash-any.nvim', 'flash-any-pinyin.nvim', 'flash-any-japanese.nvim' }
+      for i = 1, #pkgs do
+        pcall(vim.cmd.packadd, pkgs[i])
+      end
+      setup_flash_any()
+    end,
     cmd = 'FlashAnyBuildTable',
     keys = {
       { { 'n', 'x', 'o' }, '<CR>', function() require('flash-any').jump() end, { desc = 'Flash-any' } },
@@ -289,16 +351,6 @@ return {
       { { 'n', 'x', 'o' }, '<leader>sf', function() require('flash-any').search() end, { desc = 'Flash-any search (forward)' } },
       { { 'n', 'x', 'o' }, '<leader>sF', function() require('flash-any').search({ search = { forward = false } }) end, { desc = 'Flash-any search (backward)' } },
     },
-    config = function()
-      require('flash-any').setup({
-        -- Set char = true (and add `lazy = true` to this spec) to wrap f/F/t/T too.
-        sources = {
-          'pinyin',
-          -- 'nerdfont',
-          { name = 'japanese', matcher = 'initial' },
-          'latin',
-        },
-      })
-    end
+    config = setup_flash_any,
   },
 }
