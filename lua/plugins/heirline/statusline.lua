@@ -5,6 +5,7 @@ local colors = require('plugins.heirline.colors')
 local _lsp_args = { bufnr = 0 }
 local nvim_get_current_buf = api.nvim_get_current_buf
 local nvim_command = api.nvim_command
+local reg_recording = vim.fn.reg_recording
 
 -- Cached mode updated only on ModeChanged
 local cached_mode = vim.api.nvim_get_mode().mode
@@ -13,6 +14,24 @@ vim.api.nvim_create_autocmd('ModeChanged', {
     cached_mode = api.nvim_get_mode().mode
     vim.schedule(function() nvim_command('redrawstatus') end)
   end
+})
+
+-- Cached macro recording register updated on RecordingEnter/Leave
+local recording_reg = reg_recording()
+local recording_group = api.nvim_create_augroup('HeirlineRecording', { clear = true })
+api.nvim_create_autocmd('RecordingEnter', {
+  group = recording_group,
+  callback = function()
+    recording_reg = reg_recording()
+    vim.schedule(function() nvim_command('redrawstatus') end)
+  end,
+})
+api.nvim_create_autocmd('RecordingLeave', {
+  group = recording_group,
+  callback = function()
+    recording_reg = ''
+    vim.schedule(function() nvim_command('redrawstatus') end)
+  end,
 })
 
 -- Pre-computed mode -> color map
@@ -147,7 +166,19 @@ local Git = {
 
 local Align = { provider = '%=' }
 
--- 4. Active LSP
+-- 4. Macro Recording
+local MacroRecording = {
+  condition = function() return recording_reg ~= '' end,
+  update = { 'RecordingEnter', 'RecordingLeave' },
+  { provider = '', hl = { fg = 'replace', bg = 'bg' } },
+  {
+    provider = function() return ' 󰑋 REC @' .. recording_reg .. ' ' end,
+    hl = { fg = 'bg', bg = 'replace', bold = true },
+  },
+  { provider = '', hl = { fg = 'replace', bg = 'bg' } },
+}
+
+-- 5. Active LSP
 local ActiveLSP = {
   update = { 'LspAttach', 'LspDetach', 'BufEnter' },
   provider = function()
@@ -242,6 +273,8 @@ local StatusLine = {
     Diagnostics,
     DiagSep,
     Git,
+    Align,
+    MacroRecording,
     Align,
     Venv,
     ActiveLSP,

@@ -8,7 +8,7 @@ Provides the statusline, tabline, and winbar through `heirline.nvim`. Auto-impor
 
 - `init.lua`: Registers Heirline and bpm with resonance, loads colors, refreshes them on `ColorScheme`, sets up `libs.git` (git root via Snacks), and defines `disable_winbar_cb`.
 - `colors.lua`: `setup_colors()` builds the palette from highlight groups (with Catppuccin Mocha fallbacks); `mode_names`, `mode_colors`, and `get_mode_color(mode)` map modes to labels/colors.
-- `statusline.lua`: Mode, diagnostics, git branch + mini.diff summary, Python venv (only if `venv-selector` is loaded), active LSP clients (at most 2 names, then `(+N)`), cursor `line:col`, and a 12-hour clock. Empty on `snacks_dashboard`.
+- `statusline.lua`: Mode, diagnostics, git branch + mini.diff summary, macro recording indicator (`REC @<reg>` pill when recording), Python venv (only if `venv-selector` is loaded), active LSP clients (at most 2 names, then `(+N)`), cursor `line:col`, and a 12-hour clock. Empty on `snacks_dashboard`.
 - `tabline.lua`: Buffer list on the left, tabpages and a close-tab button on the right. Scrolls horizontally to keep the current buffer visible, with truncation markers; buffer names truncated to 20 characters.
 - `winbar.lua`: File path plus Tree-sitter breadcrumbs (max 5 levels, `⋯` when deeper); a separate winbar for terminal buffers.
 
@@ -26,6 +26,7 @@ Disabled for floating windows, unnamed unmodified normal buffers, `buftype` `nof
 
 - The clock string is cached and refreshed at each minute boundary by a `vim.async` loop.
 - Mode is cached and updated on `ModeChanged`.
+- Macro recording register is cached on `RecordingEnter` and cleared on `RecordingLeave`.
 - LSP client labels are cached per buffer and invalidated on `LspAttach`/`LspDetach`.
 - Tabline redraws are scheduled on buffer add/delete/enter, tab enter/close, `DiagnosticChanged`, `VimEnter`, and `UIEnter`. Per-buffer state tables are reused but recomputed on every render.
 - Winbar breadcrumbs are cached per window (keyed by buffer, changedtick, and enclosing scope node); the window cache is cleared on `WinClosed`, file-path and node-name caches on `BufDelete`/`BufWipeout`.
