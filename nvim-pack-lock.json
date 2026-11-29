@@ -72,7 +72,7 @@
       "src": "https://github.com/rebelot/heirline.nvim"
     },
     "imselect.nvim": {
-      "rev": "8a52f04d64202df52856011164f89497bc64315b",
+      "rev": "bddb90029c189c101445c4825aaa9e66b42c7c0c",
       "src": "https://github.com/dirichy/imselect.nvim"
     },
     "jisho.nvim": {
@@ -148,7 +148,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
+      "rev": "ff9ed1238a7ddc18bdce65b5ef94e62b441fb5f1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
