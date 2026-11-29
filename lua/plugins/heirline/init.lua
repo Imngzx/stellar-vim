@@ -10,6 +10,7 @@ return {
       heirline.load_colors(colors.setup_colors())
 
       vim.api.nvim_create_autocmd('ColorScheme', {
+        group = vim.api.nvim_create_augroup('HeirlineColors', { clear = true }),
         callback = function() utils.on_colorscheme(colors.setup_colors) end,
       })
 

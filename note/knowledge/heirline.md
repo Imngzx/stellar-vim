@@ -10,7 +10,7 @@ Provides the statusline, tabline, and winbar through `heirline.nvim`. Auto-impor
 - `colors.lua`: `setup_colors()` builds the palette from highlight groups (with Catppuccin Mocha fallbacks); `mode_names`, `mode_colors`, and `get_mode_color(mode)` map modes to labels/colors.
 - `statusline.lua`: Mode, diagnostics, git branch + mini.diff summary, macro recording indicator (`REC @<reg>` pill when recording), Python venv (only if `venv-selector` is loaded), active LSP clients (at most 2 names, then `(+N)`), cursor `line:col`, and a 12-hour clock. Empty on `snacks_dashboard`.
 - `tabline.lua`: Buffer list on the left, tabpages and a close-tab button on the right. Scrolls horizontally to keep the current buffer visible, with truncation markers; buffer names truncated to 20 characters.
-- `winbar.lua`: File path plus Tree-sitter breadcrumbs (max 5 levels, `⋯` when deeper); a separate winbar for terminal buffers.
+- `winbar.lua`: File path plus Tree-sitter breadcrumbs (max 5 levels, `⋯` when deeper); a separate winbar for terminal buffers. Resolves the target window via `vim.g.statusline_winid` so inactive splits render their own path and breadcrumbs.
 
 ## Mouse
 

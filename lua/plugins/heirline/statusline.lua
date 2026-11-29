@@ -4,14 +4,17 @@ local conditions = require('heirline.conditions')
 local colors = require('plugins.heirline.colors')
 local _lsp_args = { bufnr = 0 }
 local nvim_get_current_buf = api.nvim_get_current_buf
+local nvim_get_mode = api.nvim_get_mode
 local nvim_command = api.nvim_command
 local reg_recording = vim.fn.reg_recording
+local mode_colors = colors.mode_colors
 
 -- Cached mode updated only on ModeChanged
-local cached_mode = vim.api.nvim_get_mode().mode
-vim.api.nvim_create_autocmd('ModeChanged', {
+local cached_mode = nvim_get_mode().mode
+api.nvim_create_autocmd('ModeChanged', {
+  group = api.nvim_create_augroup('HeirlineMode', { clear = true }),
   callback = function()
-    cached_mode = api.nvim_get_mode().mode
+    cached_mode = nvim_get_mode().mode
     vim.schedule(function() nvim_command('redrawstatus') end)
   end
 })
@@ -34,18 +37,9 @@ api.nvim_create_autocmd('RecordingLeave', {
   end,
 })
 
--- Pre-computed mode -> color map
-local mode_color_map = setmetatable({}, {
-  __index = function(t, k)
-    local c = colors.get_mode_color(k)
-    t[k] = c
-    return c
-  end
-})
-
 local lsp_name_cache = {}
-local lsp_cache_group = vim.api.nvim_create_augroup('HeirlineLspNameCache', { clear = true })
-vim.api.nvim_create_autocmd({ 'LspAttach', 'LspDetach' }, {
+local lsp_cache_group = api.nvim_create_augroup('HeirlineLspNameCache', { clear = true })
+api.nvim_create_autocmd({ 'LspAttach', 'LspDetach' }, {
   group = lsp_cache_group,
   callback = function(args) lsp_name_cache[args.buf] = nil end,
 })
@@ -83,7 +77,7 @@ local ViMode = {
   update = { 'ModeChanged' },
   init = function(self)
     self.mode = cached_mode
-    self.mode_color = mode_color_map[self.mode]
+    self.mode_color = mode_colors[self.mode] or 'normal'
   end,
   static = { mode_names = colors.mode_names },
   {
@@ -142,9 +136,7 @@ local Git = {
     provider = function(self)
       return self.branch == '' and '' or (' 󰘬 ' .. self.branch .. ' ')
     end,
-    hl = function()
-      return { fg = require('custom.color-list').colors.aluminium.hex, bold = false }
-    end,
+    hl = { fg = 'git_branch', bold = false },
   },
   {
     condition = function(self) return (self.summary.add or 0) > 0 end,
@@ -232,7 +224,7 @@ setup_time_updater()
 local LocationAndTime = {
   init = function(self)
     self.mode = cached_mode
-    self.mode_color = mode_color_map[self.mode]
+    self.mode_color = mode_colors[self.mode] or 'normal'
   end,
   { provider = '', hl = { fg = 'section_bg', bg = 'bg' } },
   { provider = '  %l:%c ', hl = function(self) return { fg = self.mode_color, bg = 'section_bg' } end },
@@ -244,31 +236,17 @@ local LocationAndTime = {
 }
 
 -- 7. Assembly StatusLine
+local DISABLED_FT = {
+  snacks_dashboard = true,
+}
+
 local StatusLine = {
+  fallthrough = false,
   {
-    condition = function()
-      local disabled_ft = {
-        snacks_picker_list = false,
-        snacks_picker_input = false,
-        snacks_dashboard = true,
-        snacks_terminal = false,
-        snacks_notif = false
-      }
-      return disabled_ft[vim.bo.filetype]
-    end,
+    condition = function() return DISABLED_FT[vim.bo.filetype] end,
     provider = '',
   },
   {
-    condition = function()
-      local disabled_ft = {
-        snacks_picker_list = false,
-        snacks_picker_input = false,
-        snacks_dashboard = true,
-        snacks_terminal = false,
-        snacks_notif = false
-      }
-      return not disabled_ft[vim.bo.filetype]
-    end,
     ViMode,
     Diagnostics,
     DiagSep,

@@ -55,7 +55,21 @@ local function get_snacks()
   return snacks
 end
 
-local BUF_ZERO = { buf = 0 }
+local _buf_opt_args = { buf = 0 }
+local function get_buf_opt(name, bufnr)
+  _buf_opt_args.buf = bufnr
+  return nvim_get_option_value(name, _buf_opt_args)
+end
+
+-- Use the window Neovim is actually drawing (statusline_winid) so inactive splits render their own buffer
+local function get_render_win()
+  local win_id = vim.g.statusline_winid
+  if win_id and win_id ~= 0 and nvim_win_is_valid(win_id) then
+    return win_id
+  end
+  return nvim_get_current_win()
+end
+
 local FIELDS_TO_TRY = { 'name', 'key', 'property', 'declarator', 'item' }
 local HEADING_ICONS = { 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' }
 
@@ -282,7 +296,7 @@ end
 
 local FilePath = {
   init = function(self)
-    local win_id = nvim_get_current_win()
+    local win_id = get_render_win()
     local bufnr = nvim_win_get_buf(win_id)
     local filename = nvim_buf_get_name(bufnr)
 
@@ -353,7 +367,7 @@ local FilePath = {
 
 local Breadcrumbs = {
   init = function(self)
-    local win_id = nvim_get_current_win()
+    local win_id = get_render_win()
     local bufnr = nvim_win_get_buf(win_id)
     local cursor = nvim_win_get_cursor(win_id)
     local row, col = cursor[1] - 1, cursor[2]
@@ -448,11 +462,12 @@ local Breadcrumbs = {
 
 local TerminalWinBar = {
   condition = function()
-    if vim.api.nvim_win_get_config(0).zindex then return false end
-    return nvim_get_option_value('buftype', BUF_ZERO) == 'terminal'
+    local win_id = get_render_win()
+    return get_buf_opt('buftype', nvim_win_get_buf(win_id)) == 'terminal'
   end,
   init = function(self)
-    local name = nvim_buf_get_name(0)
+    local win_id = get_render_win()
+    local name = nvim_buf_get_name(nvim_win_get_buf(win_id))
     local norm_name = fs_normalize(name)
     if env_home then
       local term_prefix = 'term://' .. fs_normalize(env_home)
@@ -469,15 +484,6 @@ local TerminalWinBar = {
 }
 
 local NormalWinBar = {
-  condition = function()
-    if vim.api.nvim_win_get_config(0).zindex then return false end
-    local bt = nvim_get_option_value('buftype', BUF_ZERO)
-    if bt == 'nofile' or bt == 'prompt' or bt == 'help' then return false end
-    local ft = nvim_get_option_value('filetype', BUF_ZERO)
-    if ft == 'snacks_dashboard' or ft:match('^snacks_picker') then return false end
-    return true
-  end,
-
   { provider = ' ' },
   FilePath,
   { provider = '%<' },

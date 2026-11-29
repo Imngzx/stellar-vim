@@ -26,7 +26,7 @@ local list_tabpages = api.nvim_list_tabpages
 local _opt_args = { buf = 0 }
 local function get_opt_fast(name, bufnr)
   _opt_args.buf = bufnr
-  return api.nvim_get_option_value(name, _opt_args)
+  return get_opt(name, _opt_args)
 end
 
 local bpm = require('libs.bpm')
@@ -69,7 +69,7 @@ local function get_bufs()
   local idx = 1
   for i = 1, #all_bufs do
     local b = all_bufs[i]
-    if get_opt('buflisted', { buf = b }) then
+    if get_opt_fast('buflisted', b) then
       _buf_pool[idx] = b
       idx = idx + 1
     end
@@ -101,9 +101,12 @@ local function get_buf_state(bufnr)
   state.warns = diags[severity.WARN] or 0
 
   state.is_modified = get_opt_fast('modified', bufnr)
-  local icon, hl = get_snacks().util.icon(buf_get_name(bufnr), 'file')
-  state.icon = icon
-  state.icon_hl = hl
+  local snacks = get_snacks()
+  if snacks then
+    state.icon, state.icon_hl = snacks.util.icon(buf_get_name(bufnr), 'file')
+  else
+    state.icon, state.icon_hl = nil, nil
+  end
 
   local w = 7
   w = w + (state.icon and nvim_strwidth(state.icon .. ' ') or 2)
@@ -141,7 +144,12 @@ local TablineFileNameBlock = {
   on_click = {
     callback = function(_, minwid, _, button)
       if button == 'm' or button == 'r' then
-        if bpm.is_available() then bpm.call('detach', minwid) else get_snacks().bufdelete(minwid, { wipe = true }) end
+        if bpm.is_available() then
+          bpm.call('detach', minwid)
+        else
+          local snacks = get_snacks()
+          if snacks then snacks.bufdelete(minwid, { wipe = true }) end
+        end
       else
         set_current_buf(minwid)
       end
@@ -190,7 +198,12 @@ local TablineFileNameBlock = {
     end,
     on_click = {
       callback = function(_, minwid)
-        if bpm.is_available() then bpm.call('detach', minwid) else get_snacks().bufdelete(minwid, { wipe = true }) end
+        if bpm.is_available() then
+          bpm.call('detach', minwid)
+        else
+          local snacks = get_snacks()
+          if snacks then snacks.bufdelete(minwid, { wipe = true }) end
+        end
       end,
       minwid = function(self) return self.bufnr end,
       name = 'heirline_tabline_close_btn',
@@ -214,9 +227,9 @@ local Tabpage = {
   end,
   hl = function(self)
     if self.is_active then
-      return { fg = 'tab_num', bg = utils.get_highlight('TabLineSel').bg, bold = true }
+      return { fg = 'tab_num', bg = 'tab_sel_bg', bold = true }
     else
-      return { fg = 'tab_num_unfocus', bg = utils.get_highlight('TabLine').bg, italic = false }
+      return { fg = 'tab_num_unfocus', bg = 'tab_bg', italic = false }
     end
   end,
 }
