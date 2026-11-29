@@ -43,15 +43,15 @@
       "src": "https://github.com/hat0uma/csvview.nvim"
     },
     "flash-any-japanese.nvim": {
-      "rev": "e7a37f06fde6c7bead8abb4870222d34d7448759",
+      "rev": "ec28346b754d34f69a1766e654a968c0c7e8749d",
       "src": "https://github.com/dirichy/flash-any-japanese.nvim"
     },
     "flash-any-pinyin.nvim": {
-      "rev": "566e0b55b9eaec689a17b74be5e5610a89658827",
+      "rev": "dc87769a1169212b87859ce7590ffbd023225525",
       "src": "https://github.com/dirichy/flash-any-pinyin.nvim"
     },
     "flash-any.nvim": {
-      "rev": "2f38d8c389fe77d19935f0db468241c7f99ff820",
+      "rev": "d4378aa521fe900115dc5c2354ff173c92f441dc",
       "src": "https://github.com/dirichy/flash-any.nvim",
       "version": "'main'"
     },
