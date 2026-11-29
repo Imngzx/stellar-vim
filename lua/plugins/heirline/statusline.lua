@@ -6,16 +6,16 @@ local _lsp_args = { bufnr = 0 }
 local nvim_get_current_buf = api.nvim_get_current_buf
 local nvim_get_mode = api.nvim_get_mode
 local nvim_command = api.nvim_command
+local nvim_redraw = api.nvim__redraw
+local _redraw_stl_opts = { statusline = true, flush = true }
 local reg_recording = vim.fn.reg_recording
 local mode_colors = colors.mode_colors
 
--- Cached mode updated only on ModeChanged
-local cached_mode = nvim_get_mode().mode
+-- Redraw statusline immediately on ModeChanged
 api.nvim_create_autocmd('ModeChanged', {
   group = api.nvim_create_augroup('HeirlineMode', { clear = true }),
   callback = function()
-    cached_mode = nvim_get_mode().mode
-    vim.schedule(function() nvim_command('redrawstatus') end)
+    pcall(nvim_redraw, _redraw_stl_opts)
   end
 })
 
@@ -74,9 +74,13 @@ end
 
 -- 1. Vi Mode
 local ViMode = {
-  update = { 'ModeChanged' },
+  -- Check live mode instead of relying solely on ModeChanged, since which-key
+  -- intercepts v/V/d in getcharstr() before ModeChanged fires.
+  update = function(self)
+    return self.mode ~= nvim_get_mode().mode
+  end,
   init = function(self)
-    self.mode = cached_mode
+    self.mode = nvim_get_mode().mode
     self.mode_color = mode_colors[self.mode] or 'normal'
   end,
   static = { mode_names = colors.mode_names },
@@ -223,7 +227,7 @@ setup_time_updater()
 
 local LocationAndTime = {
   init = function(self)
-    self.mode = cached_mode
+    self.mode = nvim_get_mode().mode
     self.mode_color = mode_colors[self.mode] or 'normal'
   end,
   { provider = '', hl = { fg = 'section_bg', bg = 'bg' } },

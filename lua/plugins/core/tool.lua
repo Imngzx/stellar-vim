@@ -69,6 +69,12 @@ return {
         delay = function(ctx)
           return ctx.plugin and 0 or 250 -- 稍微延迟，避免快速盲打时屏幕闪烁
         end,
+        -- which-key's ModeChanged blocks in getcharstr() before heirline's ModeChanged runs,
+        -- so flush the statusline here for instant visual/op-pending mode updates.
+        defer = function(ctx)
+          pcall(vim.api.nvim__redraw, { statusline = true, flush = true })
+          return ctx.mode == 'V' or ctx.mode == '<C-V>'
+        end,
         win = {
           border = 'rounded', -- 与你全局的圆角风格统一
           padding = { 1, 2 }, -- 上下 1 行，左右 2 列的内边距，呼吸感更好
