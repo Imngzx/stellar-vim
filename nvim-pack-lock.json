@@ -72,7 +72,7 @@
       "src": "https://github.com/rebelot/heirline.nvim"
     },
     "imselect.nvim": {
-      "rev": "bddb90029c189c101445c4825aaa9e66b42c7c0c",
+      "rev": "0969a06c20135098788b07baad578a78f8596adc",
       "src": "https://github.com/dirichy/imselect.nvim"
     },
     "jisho.nvim": {
