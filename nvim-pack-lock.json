@@ -51,7 +51,7 @@
       "src": "https://github.com/dirichy/flash-any-pinyin.nvim"
     },
     "flash-any.nvim": {
-      "rev": "d4378aa521fe900115dc5c2354ff173c92f441dc",
+      "rev": "fb9b557afb8e857a4f7dc701e09d4b1da10d97da",
       "src": "https://github.com/dirichy/flash-any.nvim",
       "version": "'main'"
     },
@@ -72,7 +72,7 @@
       "src": "https://github.com/rebelot/heirline.nvim"
     },
     "imselect.nvim": {
-      "rev": "0969a06c20135098788b07baad578a78f8596adc",
+      "rev": "c5838ba6d1f26f42e7aa52e00c3c9055cb3d8c51",
       "src": "https://github.com/dirichy/imselect.nvim"
     },
     "jisho.nvim": {
@@ -104,7 +104,7 @@
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "neogit": {
-      "rev": "dc6b89a38d9d96d4e8beaf2bb0221f909082bff7",
+      "rev": "457b23793b7dff056a30aefec84408c1d8184867",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "neominimap.nvim": {
@@ -140,7 +140,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
+      "rev": "588dd9e8b239e67d5bbf91eaeb112d6d77c74ace",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -153,7 +153,7 @@
       "version": "'main'"
     },
     "nvim-treesitter-context": {
-      "rev": "8decd73460d26ef0a0befb745d022dd1fc2c38b8",
+      "rev": "67f432e59ebddc2a65535b81750cb68e73d11e01",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-ufo": {
@@ -173,7 +173,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "b6793b0c15109a5b258224245fd9edcb5a2ae833",
+      "rev": "29f2c88b313f23b9b4ced5ba368f433c401bcbe5",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
