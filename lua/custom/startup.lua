@@ -34,8 +34,6 @@ for i = 1, #disabled_built_ins do
   vim_g['loaded_' .. disabled_built_ins[i]] = 1
 end
 
-require('custom.ui2').setup()
-
 --[Startup Profiler]
 if vim.env.PROF then
   vim.cmd('packadd snacks.nvim')
@@ -49,9 +47,14 @@ end
 -- PERF: changing picker due to powermode
 -- fzf during battery mode
 -- snacks during wall power mode
-require('libs.power').setup({ enable_auto_switch = true })
-
-require('custom.session').setup()
+vim.api.nvim_create_autocmd('UIEnter', {
+  once = true,
+  callback = function()
+    require('custom.ui2').setup()
+    require('libs.power').setup({ enable_auto_switch = true })
+    require('custom.session').setup()
+  end,
+})
 
 if vim_g.neovide then
   require('config.neovide')
