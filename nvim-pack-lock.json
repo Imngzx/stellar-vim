@@ -72,7 +72,7 @@
       "src": "https://github.com/rebelot/heirline.nvim"
     },
     "imselect.nvim": {
-      "rev": "c5838ba6d1f26f42e7aa52e00c3c9055cb3d8c51",
+      "rev": "5cf33fa00ef311baed91ae986347d2f8f3def79d",
       "src": "https://github.com/dirichy/imselect.nvim"
     },
     "jisho.nvim": {
@@ -140,7 +140,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "588dd9e8b239e67d5bbf91eaeb112d6d77c74ace",
+      "rev": "f3734e9e8c25ca94196296d53d3bc861057a1582",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -173,7 +173,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "29f2c88b313f23b9b4ced5ba368f433c401bcbe5",
+      "rev": "e6b5bfab6d5781dc7b8b6d8ed3f83725f8660819",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
