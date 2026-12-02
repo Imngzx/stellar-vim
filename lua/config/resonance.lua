@@ -1,10 +1,16 @@
 -- =====================================================================
 -- 🎵 Install Resonance.nvim
 -- =====================================================================
-vim.pack.add({ 'https://github.com/Imngzx/resonance.nvim' })
--- vim.pack installs and manages resonance itself; resonance.load() is for
--- every other plugin. Pin a branch or tag here if you want one, e.g.
--- { src = 'https://github.com/Imngzx/resonance.nvim', version = 'main' }.
+local plugin_url = 'https://github.com/Imngzx/resonance.nvim'
+local pack_path = vim.fn.stdpath('data') .. '/site/pack/core/opt/resonance.nvim'
+
+if not vim.uv.fs_stat(pack_path) then
+  vim.notify('󱑽 Resonating (Downloading resonance.nvim)...', vim.log.levels.INFO)
+  vim.system({ 'git', 'clone', '--filter=blob:none', plugin_url, '--branch=main',
+    pack_path }):wait()
+end
+
+vim.opt.rtp:prepend(pack_path)
 
 -- =====================================================================
 -- 🚀 Configuration
