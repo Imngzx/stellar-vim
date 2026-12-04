@@ -173,7 +173,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "fdb4bc8c529a2fdb0d053d4abd2f858c4842f943",
+      "rev": "05fee5eda9340caff7165a41d2ea946b0b8e5374",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
