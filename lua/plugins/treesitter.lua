@@ -23,7 +23,21 @@ return {
     local ts = require('nvim-treesitter')
 
     vim.schedule(function()
-      ts.install(parsers, { summary = false })
+      local installed = {}
+      local list = ts.get_installed()
+      for i = 1, #list do
+        installed[list[i]] = true
+      end
+      local missing = {}
+      for i = 1, #parsers do
+        local p = parsers[i]
+        if not installed[p] then
+          missing[#missing + 1] = p
+        end
+      end
+      if #missing > 0 then
+        ts.install(missing, { summary = false })
+      end
     end)
 
     vim.api.nvim_create_autocmd('FileType', {
