@@ -309,7 +309,7 @@ return {
 ```
 
 A file can also return a list of specs `return { { ... }, { ... } }` (see
-`lua/plugins/core/ui.lua`).
+`lua/plugins/ui.lua`).
 
 | Put the file in | Loaded | For |
 |---|---|---|
