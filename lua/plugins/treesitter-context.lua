@@ -11,7 +11,7 @@ return {
       line_numbers = true,
       multiline_threshold = 20, -- 单个上下文块最大行数
       trim_scope = 'outer', -- 当超出 max_lines 时，丢弃外层（outer）还是内层（inner）上下文
-      mode = 'cursor', -- 计算上下文的基准点：'cursor' (光标所在) 或 'topline' (屏幕顶部)
+      mode = 'topline', -- 计算上下文的基准点：'cursor' (光标所在) 或 'topline' (屏幕顶部)
       separator = nil, -- 吸顶框和正文的分割线，比如可以填 '-' 或 '─'
       zindex = 20, -- 浮动窗口层级
     })
