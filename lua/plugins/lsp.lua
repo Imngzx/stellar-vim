@@ -83,7 +83,7 @@ return {
       -- Use centralized linter config from registry
       lint.linters_by_ft = lsp_manager.get_lint_config()
 
-      vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost' }, {
+      vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufWritePost' }, {
         group = vim.api.nvim_create_augroup('DIY_Linting', { clear = true }),
         callback = function()
           vim.schedule(function()
