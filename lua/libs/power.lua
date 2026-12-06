@@ -19,6 +19,7 @@ M.config = {
 }
 
 local _is_ac = M.config.default_to_ac
+local cache_loaded = false
 local windows_ffi
 local windows_status
 local cache_path
@@ -31,6 +32,7 @@ local function get_cache_path()
 end
 
 local function read_cache_fast()
+  cache_loaded = true
   local path = get_cache_path()
   local fd = uv.fs_open(path, 'r', 438)
   if not fd then return end
@@ -138,6 +140,7 @@ end
 
 function M.is_ac()
   if not M.config.enable_auto_switch then return M.config.default_to_ac end
+  if not cache_loaded then read_cache_fast() end
   return _is_ac
 end
 
@@ -149,7 +152,7 @@ function M.setup(opts)
   end
   if not M.config.enable_auto_switch then return end
 
-  read_cache_fast()
+  if not cache_loaded then read_cache_fast() end
 
   local utils = require('libs.utils')
   local checker = utils.is_penguin() and check_linux
