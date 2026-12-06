@@ -49,12 +49,27 @@ create_autocmd('BufWritePre', {
 })
 
 -- [Autocmd] Auto set root
+local root_cache = {}
+local root_markers = { '.git', 'Makefile', '.jj' }
+local buf_get_name = api.nvim_buf_get_name
+local nvim_set_current_dir = api.nvim_set_current_dir
+local uv_cwd = vim.uv.cwd
+local fs_dirname = vim.fs.dirname
+local fs_root = vim.fs.root
+
 create_autocmd('BufEnter', {
   group = create_augroup('AutoSetRoot', { clear = true }),
   callback = function(args)
     if vim.g.SessionLoad or vim.bo[args.buf].buftype ~= '' then return end
-    local root = vim.fs.root(args.buf, { '.git', 'Makefile', '.jj' })
-    if root then api.nvim_set_current_dir(root) end
+    local name = buf_get_name(args.buf)
+    if name == '' then return end
+    local dir = fs_dirname(name)
+    local root = root_cache[dir]
+    if root == nil then
+      root = fs_root(args.buf, root_markers) or false
+      root_cache[dir] = root
+    end
+    if root and root ~= uv_cwd() then nvim_set_current_dir(root) end
   end,
   desc = 'Find root and change current directory',
 })
@@ -81,31 +96,35 @@ create_autocmd('FileType', {
   end,
 })
 
+local list_bufs = api.nvim_list_bufs
+local buf_is_valid = api.nvim_buf_is_valid
+local buf_is_loaded = api.nvim_buf_is_loaded
+local get_opt = api.nvim_get_option_value
+
+local function is_real_buf(buf)
+  if not (buf_is_valid(buf) and buf_is_loaded(buf) and get_opt('buflisted', { buf = buf })) then
+    return false
+  end
+  local ft = get_opt('filetype', { buf = buf })
+  if ft == 'snacks_dashboard' or ft:match('^snacks_picker') then
+    return false
+  end
+  return buf_get_name(buf) ~= ''
+    or get_opt('modified', { buf = buf })
+    or get_opt('buftype', { buf = buf }) == 'terminal'
+end
+
 create_autocmd({ 'BufEnter', 'BufAdd', 'BufDelete' }, {
   group = ui_group,
-  callback = function()
-    local has_real_file = false
+  callback = function(args)
+    local has_real_file = args.event ~= 'BufDelete' and is_real_buf(args.buf)
 
-    local list_bufs = api.nvim_list_bufs
-    local buf_is_valid = api.nvim_buf_is_valid
-    local buf_is_loaded = api.nvim_buf_is_loaded
-    local buf_get_name = api.nvim_buf_get_name
-
-    local bufs = list_bufs()
-
-    for i = 1, #bufs do
-      local buf = bufs[i]
-      if buf_is_valid(buf) and buf_is_loaded(buf) and api.nvim_get_option_value('buflisted', { buf = buf }) then
-        local ft = api.nvim_get_option_value('filetype', { buf = buf })
-        local bt = api.nvim_get_option_value('buftype', { buf = buf })
-        local modified = api.nvim_get_option_value('modified', { buf = buf })
-        local name = buf_get_name(buf)
-
-        if ft ~= 'snacks_dashboard' and not ft:match('^snacks_picker') then
-          if name ~= '' or modified or bt == 'terminal' then
-            has_real_file = true
-            break
-          end
+    if not has_real_file then
+      local bufs = list_bufs()
+      for i = 1, #bufs do
+        if is_real_buf(bufs[i]) then
+          has_real_file = true
+          break
         end
       end
     end
