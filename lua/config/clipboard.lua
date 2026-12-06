@@ -70,8 +70,8 @@ vim.schedule(function()
   end
 
   local is_ssh = vim.env.SSH_CONNECTION or vim.env.SSH_CLIENT or vim.env.SSH_TTY
-  local clipboard = require('vim.ui.clipboard.osc52')
   if is_ssh then
+    local clipboard = require('vim.ui.clipboard.osc52')
     vim.g.clipboard = {
       name = 'OSC 52',
       copy = {
