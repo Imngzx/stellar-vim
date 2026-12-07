@@ -77,9 +77,6 @@ vim.api.nvim_create_autocmd('User', {
     -- (Mason's PATH is set by plugins.lsp, see lsp.add_mason_to_path)
     resonance.import('plugins', import_opts)
 
-    -- coding
-    safe_load('custom.word-jump')
-
     -- UI
     safe_setup('custom.incline')
     safe_setup('custom.lsp-loading')

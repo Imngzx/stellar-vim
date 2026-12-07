@@ -233,7 +233,6 @@ local custom_modules = {
   'custom.language-switcher',
   'custom.ui2',
   'custom.md-paste',
-  'custom.word-jump',
   'custom.color-list',
   'config.options',
   'config.keymaps',
