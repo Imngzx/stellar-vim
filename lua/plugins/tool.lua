@@ -341,7 +341,8 @@ return {
     -- hurting startup time.
     lazy = true,
     build = function()
-      local pkgs = { 'flash.nvim', 'flash-any.nvim', 'flash-any-pinyin.nvim', 'flash-any-japanese.nvim' }
+      local pkgs = { 'flash.nvim', 'flash-any.nvim', 'flash-any-pinyin.nvim',
+        'flash-any-japanese.nvim' }
       for i = 1, #pkgs do
         pcall(vim.cmd.packadd, pkgs[i])
       end
