@@ -51,7 +51,7 @@
       "src": "https://github.com/dirichy/flash-any-pinyin.nvim"
     },
     "flash-any.nvim": {
-      "rev": "fb9b557afb8e857a4f7dc701e09d4b1da10d97da",
+      "rev": "e89919523c7d4d77066ed3acfea66b9ca4f601d7",
       "src": "https://github.com/dirichy/flash-any.nvim",
       "version": "'main'"
     },
