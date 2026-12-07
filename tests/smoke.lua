@@ -227,7 +227,6 @@ local custom_modules = {
   'custom.incline',
   'custom.lsp-loading',
   'custom.multicursor',
-  'custom.autopairs',
   'custom.cheatsheet',
   'custom.sudo',
   'custom.yazi',
@@ -258,59 +257,9 @@ for i = 1, #custom_modules do
   assert_truthy(mod_obj, 'Module returned nil: ' .. mod)
 end
 pass('All ' .. #custom_modules .. ' custom modules loaded')
--- ============================================================
--- 6. Verify autopairs mappings
--- ============================================================
-pass('Checking autopairs mappings...')
-local autopairs_modules = {
-  'custom.autopairs.spec',
-  'custom.autopairs.pairs',
-  'custom.autopairs.surround',
-  'custom.autopairs.tabout',
-}
-
-for i = 1, #autopairs_modules do
-  local mod = autopairs_modules[i]
-  local ok, mod_obj = pcall(require, mod)
-  assert_truthy(ok, 'Failed to require ' .. mod .. ': ' .. tostring(mod_obj))
-  assert_truthy(mod_obj, 'Module returned nil: ' .. mod)
-end
-
-local maparg = vim.fn.maparg
-local autopairs_maps = {
-  { 'i', '<Tab>' },
-  { 'i', '<S-Tab>' },
-  { 'n', 'sa' },
-  { 'n', 'sd' },
-  { 'n', 'sr' },
-  { 'x', '(' },
-}
-for i = 1, #autopairs_maps do
-  local map = autopairs_maps[i]
-  assert_truthy(maparg(map[2], map[1]) ~= '',
-    'Missing autopairs mapping: ' .. map[1] .. ' ' .. map[2])
-end
-local pairs_callback = maparg('<BS>', 'i', false, true).callback
-assert_truthy(type(pairs_callback) == 'function', 'Missing autopairs backspace callback')
-vim.api.nvim_buf_set_lines(0, 0, -1, false, { '()' })
-vim.api.nvim_win_set_cursor(0, { 1, 1 })
-assert_truthy(pairs_callback() == '', 'Empty-pair backspace did not defer deletion')
-vim_wait(50)
-assert_truthy(vim.api.nvim_get_current_line() == '', 'Empty-pair backspace left a delimiter')
-local tabout = require('custom.autopairs.tabout')
-vim.api.nvim_buf_set_lines(0, 0, -1, false, { '() ' })
-vim.api.nvim_win_set_cursor(0, { 1, 1 })
-local forward_result = tabout.tabout()
-assert_truthy(forward_result == '<Right>', 'Forward tabout did not cross the pair')
-vim.api.nvim_win_set_cursor(0, { 1, 2 })
-assert_truthy(tabout.tabout_back(), 'Backward tabout did not re-enter the pair')
-assert_truthy(vim.api.nvim_win_get_cursor(0)[2] == 1, 'Backward tabout landed before the pair')
-local tabout_map = maparg('<S-Tab>', 'i', false, true)
-assert_truthy(tabout_map.expr == 0, 'Backward tabout must use a non-expression mapping')
-pass('Autopairs mappings, deletion, and tabout verified')
 
 -- ============================================================
--- 7. Verify LSP servers registered
+-- 6. Verify LSP servers registered
 -- ============================================================
 pass('Checking LSP servers...')
 local lsp_init = require('lsp.init')
@@ -318,7 +267,8 @@ lsp_init.setup()
 assert_truthy(#lsp_init.enabled_servers > 0, 'No LSP servers enabled')
 pass('LSP servers: ' .. table_concat(lsp_init.enabled_servers, ', '))
 
--- 8. Test workspace-local persistence
+-- ============================================================
+-- 7. Test workspace-local persistence
 -- ============================================================
 pass('Testing workspace-local persistence...')
 local config_root = vim.fn.stdpath('config')

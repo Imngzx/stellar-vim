@@ -63,6 +63,10 @@
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
+    "futa-ri.nvim": {
+      "rev": "d192eaa56657347d17071032911e5849da68f6a5",
+      "src": "https://github.com/Imngzx/futa-ri.nvim"
+    },
     "fzf-lua": {
       "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://github.com/ibhagwan/fzf-lua"

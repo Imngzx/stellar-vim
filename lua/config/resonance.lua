@@ -78,7 +78,6 @@ vim.api.nvim_create_autocmd('User', {
     resonance.import('plugins', import_opts)
 
     -- coding
-    safe_setup('custom.autopairs')
     safe_load('custom.word-jump')
 
     -- UI

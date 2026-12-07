@@ -52,6 +52,10 @@ end
 
 return {
   {
+    'https://github.com/Imngzx/futa-ri.nvim',
+    event = 'InsertEnter',
+  },
+  {
     'https://github.com/dirichy/imselect.nvim',
     event = 'InsertEnter',
     config = function()
