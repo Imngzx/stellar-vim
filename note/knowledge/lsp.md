@@ -83,7 +83,7 @@ Commented out: `clangd`, `basedpyright`, `vtsls` (Vue).
 | Function / field | Description |
 |------------------|-------------|
 | `setup()` | Registers every non-formatter-only server via `vim.lsp.config()`, fills `enabled_servers` and `mason_tools` |
-| `lsp_config()` | `vim.lsp.enable(enabled_servers)`, installs the `LspAttach` autocmd (group `LspKeymaps`), sets diagnostics config |
+| `lsp_config()` | `vim.lsp.enable(enabled_servers)`, installs `LspAttach` (group `LspKeymaps`) and `LspDetach` idle-stop (group `LspIdleStop`, stops clients with 0 attached buffers after 5s), sets diagnostics config |
 | `get_conform_config()` | `formatters_by_ft` for conform.nvim |
 | `get_lint_config()` | `linters_by_ft` for nvim-lint |
 | `get_mason_tools()` | Deduplicated list of all Mason packages: servers, formatters, linters, `M.tools` |

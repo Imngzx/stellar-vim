@@ -295,6 +295,41 @@ function M.lsp_config()
     end,
   })
 
+  -- Auto-stop LSP servers that have no attached buffers after a short grace period
+  local idle_stop_timers = {}
+  local IDLE_STOP_MS = 5000
+
+  vim_api.nvim_create_autocmd('LspDetach', {
+    group = vim_api.nvim_create_augroup('LspIdleStop', { clear = true }),
+    callback = function(args)
+      local client_id = args.data and args.data.client_id
+      if not client_id then return end
+
+      local prev = idle_stop_timers[client_id]
+      if prev then
+        prev:stop()
+        prev:close()
+      end
+
+      local timer = vim.uv.new_timer()
+      if not timer then return end
+      idle_stop_timers[client_id] = timer
+      timer:start(IDLE_STOP_MS, 0, vim.schedule_wrap(function()
+        if idle_stop_timers[client_id] == timer then
+          idle_stop_timers[client_id] = nil
+        end
+        if not timer:is_closing() then
+          timer:stop()
+          timer:close()
+        end
+        local client = vim_lsp.get_client_by_id(client_id)
+        if client and not client:is_stopped() and next(client.attached_buffers) == nil then
+          client:stop()
+        end
+      end))
+    end,
+  })
+
   vim.diagnostic.config({
     virtual_text = false, --leave this with false when you using this plugin
     underline = true,
