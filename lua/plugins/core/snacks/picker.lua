@@ -134,9 +134,14 @@ return {
             end
           end)
         end)
-        rel:on('WinResized', function() update(preview_win) end)
+        rel:on('WinResized', function()
+          if preview_win:valid() then update(preview_win) end
+        end)
 
         picker.preview = picker.preview or {}
+        if picker.preview.win and picker.preview.win ~= preview_win then
+          picker.preview.win:destroy()
+        end
         picker.preview.win = preview_win
         picker.main = preview_win.win
 
@@ -154,7 +159,7 @@ return {
       on_close = function(picker)
         vim.g.explorer_size = picker.layout.root:size()
         if picker.preview and picker.preview.win then
-          picker.preview.win:close()
+          picker.preview.win:destroy()
         end
       end,
       actions = {
