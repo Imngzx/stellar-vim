@@ -14,7 +14,7 @@ Provides the statusline, tabline, and winbar through `heirline.nvim`. Auto-impor
 
 ## Mouse
 
-- Tabline buffer: left click switches to it; middle/right click (or clicking the close icon) detaches it from the tab with bpm, or wipes it with `Snacks.bufdelete` when bpm is unavailable.
+- Tabline buffer: left click switches to it; middle/right click (or clicking the close icon) closes it via `libs.bpm.close` (detaches from the current tab and wipes the buffer if no other tab still holds it), or wipes it with `Snacks.bufdelete` when bpm is unavailable.
 - Tabline tabpage: click to switch; the `󰅖` button closes the current tab.
 - Winbar breadcrumb: click to jump the cursor to the start of that scope.
 

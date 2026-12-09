@@ -111,7 +111,7 @@ bind({
   {
     '<leader>bd',
     function()
-      if bpm.is_available() then bpm.call('detach') else Snacks.bufdelete(0, { wipe = true }) end
+      if bpm.is_available() then bpm.close() else Snacks.bufdelete(0, { wipe = true }) end
     end,
     desc = 'Detach / Wipeout buffer'
   },
@@ -123,7 +123,7 @@ bind({
         local tab_bufs = bpm.call('get_attached_buf', 0)
         for i = 1, #tab_bufs do
           local buf = tab_bufs[i]
-          if buf ~= current_buf then bpm.call('detach', buf) end
+          if buf ~= current_buf then bpm.close(buf) end
         end
       else
         Snacks.bufdelete.other({ wipe = true })

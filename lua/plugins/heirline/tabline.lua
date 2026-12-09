@@ -145,7 +145,7 @@ local TablineFileNameBlock = {
     callback = function(_, minwid, _, button)
       if button == 'm' or button == 'r' then
         if bpm.is_available() then
-          bpm.call('detach', minwid)
+          bpm.close(minwid)
         else
           local snacks = get_snacks()
           if snacks then snacks.bufdelete(minwid, { wipe = true }) end
@@ -199,7 +199,7 @@ local TablineFileNameBlock = {
     on_click = {
       callback = function(_, minwid)
         if bpm.is_available() then
-          bpm.call('detach', minwid)
+          bpm.close(minwid)
         else
           local snacks = get_snacks()
           if snacks then snacks.bufdelete(minwid, { wipe = true }) end
