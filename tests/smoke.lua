@@ -230,7 +230,6 @@ local custom_modules = {
   'custom.cheatsheet',
   'custom.sudo',
   'custom.yazi',
-  'custom.language-switcher',
   'custom.ui2',
   'custom.md-paste',
   'custom.color-list',

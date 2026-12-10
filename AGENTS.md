@@ -194,7 +194,7 @@ because a tool is missing.
 | `python` | python LSP/venv-selector, `scripts.py` | for Python |
 | `yarn` | markdown-preview `build = 'cd app && yarn install'` | for md preview |
 | `wl-clipboard` | clipboard on Wayland Linux | Linux |
-| `fcitx5` / `im-select` | `custom/language-switcher` | Linux / WSL |
+| `fcitx5` / `im-select` | `imselect.nvim` | Linux / WSL |
 | `lazygit`, `yazi` | snacks lazygit key, `custom/yazi` | optional |
 | `pandoc` | `custom/md-paste` rich-text paste (`<leader>cp`) | optional |
 | `gpg` | neogit commit verification | optional |

@@ -87,9 +87,6 @@ vim.api.nvim_create_autocmd('User', {
     safe_setup('custom.coderunner')
     safe_setup('custom.repl')
 
-    -- use this as backup
-    -- safe_setup('custom.language-switcher')
-
     safe_setup('custom.todo')
     safe_load('custom.sudo')
 
