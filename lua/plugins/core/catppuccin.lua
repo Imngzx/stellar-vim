@@ -26,6 +26,7 @@ return {
         treesitter_context = true,
         flash = true,
         dap = true,
+        dap_ui = true,
         fzf = true
       },
       custom_highlights = function(colors)
