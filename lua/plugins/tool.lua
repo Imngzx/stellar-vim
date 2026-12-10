@@ -116,6 +116,14 @@ return {
         { 's', group = 'Surround', icon = '󰑄 ' },
         { 'z', group = 'Fold', icon = '󱃅 ' },
 
+        -- NOTE: Built-in Neovim 0.13 multicursor (label-only, no keymap override)
+        { 'Q', desc = 'Multicursor: toggle / each line', mode = { 'n', 'x' }, icon = '󰪥 ' },
+        { 'zq', desc = 'Multicursor: at repeated motion', mode = { 'n', 'x' }, icon = '󰪥 ' },
+        { 'gQ', desc = 'Multicursor: restore previous', mode = 'n', icon = '󰪥 ' },
+        { 'g<C-a>', desc = 'Multicursor: insert numbers', mode = 'n', icon = '󰪥 ' },
+        { ']C', desc = 'Multicursor: next cursor', mode = 'n', icon = '󰪥 ' },
+        { '[C', desc = 'Multicursor: prev cursor', mode = 'n', icon = '󰪥 ' },
+
         -- bpm tab
         { '<leader><tab>', group = 'Workspace/Tabs', icon = '󰓩 ' },
       })
