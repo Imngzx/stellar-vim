@@ -1,13 +1,5 @@
 {
   "plugins": {
-    "ascetic.nvim": {
-      "rev": "40320cffbb7f7ef6171195a352934480ed120948",
-      "src": "https://github.com/Imngzx/ascetic.nvim"
-    },
-    "atone.nvim": {
-      "rev": "f0f92d6e639d97e1fa653bc69807ed839c390023",
-      "src": "https://github.com/XXiaoA/atone.nvim"
-    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/Saghen/blink.cmp",
@@ -37,10 +29,6 @@
     "cord.nvim": {
       "rev": "85f295e43550bc968b66d95d8bfd6e12bb17df08",
       "src": "https://github.com/vyfor/cord.nvim"
-    },
-    "csvview.nvim": {
-      "rev": "8248a6021b781fc9c98ed26cbca9996449d07fef",
-      "src": "https://github.com/hat0uma/csvview.nvim"
     },
     "flash-any-japanese.nvim": {
       "rev": "ec28346b754d34f69a1766e654a968c0c7e8749d",
@@ -111,10 +99,6 @@
     "neogit": {
       "rev": "08e2f8f47de81ec9936633008ae6bbd9327a5fc5",
       "src": "https://github.com/NeogitOrg/neogit"
-    },
-    "neominimap.nvim": {
-      "rev": "0676085d898019f06044923934e38663f5efa290",
-      "src": "https://github.com/Isrothy/neominimap.nvim"
     },
     "nvim-dap": {
       "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
@@ -189,17 +173,9 @@
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
     },
-    "telegram.nvim": {
-      "rev": "b712479436948dd0a426b642220651eb89492810",
-      "src": "https://github.com/ChuYanLon/telegram.nvim"
-    },
     "tiny-inline-diagnostic.nvim": {
       "rev": "6e8ced487784ddc1e2dabf58a379b3d84b333b16",
       "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
-    },
-    "venv-selector.nvim": {
-      "rev": "cc4bb3975de8835291f9bb45889e96c6b2795fc4",
-      "src": "https://github.com/linux-cultist/venv-selector.nvim"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
