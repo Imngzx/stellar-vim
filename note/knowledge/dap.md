@@ -38,16 +38,16 @@ Debug configuration using `nvim-dap` with UI, virtual text, and language-specifi
 | `<leader>dl` | `dap.run_last()` | Run last configuration |
 | `<leader>dp` | `dap.pause()` | Pause execution |
 | `<leader>dr` | `dap.repl.toggle()` | Toggle REPL |
-| `<leader>ds` | `dap.session()` | Show session info |
+| `<leader>ds` | `dap.ui.widgets.centered_float(widgets.sessions)` | Show sessions float |
 | `<leader>dt` | `dap.terminate()` | Terminate session |
 | `<leader>dw` | `dap.ui.widgets.hover()` | Evaluate expression under cursor |
 
-**Python-specific** (note the inconsistent prefixes):
+**Python-specific**:
 
 | Key | Action |
 |-----|--------|
-| `<localleader>dT` | `dap-python.test_method()` |
-| `<leader>dTC` | `dap-python.test_class()` |
+| `<leader>dTm` | `dap-python.test_method()` |
+| `<leader>dTc` | `dap-python.test_class()` |
 
 The whole spec is lazy-loaded on first use of any of these keys.
 
@@ -64,11 +64,10 @@ The whole spec is lazy-loaded on first use of any of these keys.
 | C / C++ / Rust | `codelldb` (server, Mason binary; `codelldb.cmd` on Windows) | `Launch file`: prompts for executable (default `cwd/`), `stopOnEntry = false`. `c` and `rust` reuse the `cpp` table |
 | Zig | `codelldb` | `Launch Zig`: prompts for executable (default `cwd/zig-out/bin/`), `stopOnEntry = true` |
 | Go | delve, registered by `require('dap-go').setup({})` | from dap-go |
-| Python | debugpy, via `require('dap-python').setup('python3', {})` | from dap-python |
+| Python | debugpy, via `require('dap-python').setup('uv' \| 'python3', {})` | from dap-python |
 
 > [!NOTE]
-> dap-python is given `python3` from PATH, so debugpy must be importable by that interpreter; the Mason `debugpy`
-> package is not wired into this config.
+> dap-python uses `uv` when available on PATH (auto-managing debugpy), falling back to `python3` otherwise.
 
 ## Mason Packages
 

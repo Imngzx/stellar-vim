@@ -195,7 +195,6 @@ M.servers = {
 -- Non-LSP tools installed via Mason (debuggers, linters, etc. - no formatter entry)
 M.tools = {
   'codelldb', -- C/C++/Rust debugger
-  'debugpy', -- Python debugger
   'shellcheck', -- Shell linter (used by bashls)
   'gomodifytags', -- Go struct tag modifier
   'impl', -- Go interface implementation generator

@@ -13,13 +13,14 @@ return {
     { 'n', '<leader>du', function() require('dapui').toggle() end, { desc = 'Toggle Dap UI' } },
 
     -- 🐍 DAP Python
-    { 'n', '<localleader>dT', function() require('dap-python').test_method() end, { desc = 'Debug Method (Python)' } },
-    { 'n', '<leader>dTC', function() require('dap-python').test_class() end, { desc = 'Debug Class (Python)' } },
+    { 'n', '<leader>dTm', function() require('dap-python').test_method() end, { desc = 'Debug Method (Python)' } },
+    { 'n', '<leader>dTc', function() require('dap-python').test_class() end, { desc = 'Debug Class (Python)' } },
 
     -- ⚙️ DAP Core
     { 'n', '<leader>dB', function()
-      require('dap').set_breakpoint(vim.fn.input(
-        'Breakpoint condition: '))
+      vim.ui.input({ prompt = 'Breakpoint condition: ' }, function(cond)
+        if cond and cond ~= '' then require('dap').set_breakpoint(cond) end
+      end)
     end, { desc = 'Breakpoint condition' } },
     { 'n', '<leader>db', function() require('dap').toggle_breakpoint() end, { desc = 'Toggle breakpoint' } },
     { 'n', '<leader>dc', function() require('dap').continue() end, { desc = 'Continue' } },
@@ -33,7 +34,10 @@ return {
     { 'n', '<leader>dO', function() require('dap').step_over() end, { desc = 'Step over' } },
     { 'n', '<leader>dp', function() require('dap').pause() end, { desc = 'Pause' } },
     { 'n', '<leader>dr', function() require('dap').repl.toggle() end, { desc = 'Toggle REPL' } },
-    { 'n', '<leader>ds', function() require('dap').session() end, { desc = 'Session' } },
+    { 'n', '<leader>ds', function()
+      local widgets = require('dap.ui.widgets')
+      widgets.centered_float(widgets.sessions)
+    end, { desc = 'Sessions' } },
     { 'n', '<leader>dt', function() require('dap').terminate() end, { desc = 'Terminate' } },
     { 'n', '<leader>dw', function() require('dap.ui.widgets').hover() end, { desc = 'Widgets' } },
   },
@@ -54,7 +58,8 @@ return {
     local dapui = require('dapui')
     dapui.setup()
     require('nvim-dap-virtual-text').setup({})
-    require('dap-python').setup('python3', {})
+    local python_adapter = vim.fn.executable('uv') == 1 and 'uv' or 'python3'
+    require('dap-python').setup(python_adapter, {})
     require('dap-go').setup({})
 
     local dap = require('dap')
@@ -80,14 +85,26 @@ return {
       },
     }
 
+    local function prompt_program(default_dir)
+      return function()
+        return coroutine.create(function(dap_run_co)
+          vim.ui.input({
+            prompt = 'Path to executable: ',
+            default = vim.uv.cwd() .. default_dir,
+            completion = 'file',
+          }, function(path)
+            coroutine.resume(dap_run_co, (path and path ~= '') and path or dap.ABORT)
+          end)
+        end)
+      end
+    end
+
     dap.configurations.zig = {
       {
         type = 'codelldb',
         request = 'launch',
         name = 'Launch Zig',
-        program = function()
-          return vim.fn.input('Path to executable: ', vim.uv.cwd() .. '/zig-out/bin/', 'file')
-        end,
+        program = prompt_program('/zig-out/bin/'),
         cwd = '${workspaceFolder}',
         stopOnEntry = true,
         args = {},
@@ -99,10 +116,7 @@ return {
         name = 'Launch file',
         type = 'codelldb',
         request = 'launch',
-        program = function()
-          -- 按下继续后，会要求你输入编译好的可执行文件路径 (例如: ./out/main)
-          return vim.fn.input('Path to executable: ', vim.uv.cwd() .. '/', 'file')
-        end,
+        program = prompt_program('/'),
         cwd = '${workspaceFolder}',
         stopOnEntry = false,
         args = {},
