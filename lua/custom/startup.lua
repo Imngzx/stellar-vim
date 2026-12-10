@@ -23,6 +23,7 @@ local disabled_built_ins = {
   'matchit',
   'netrwPlugin',
   'netrwSettings',
+  'nvim_dir_plugin',
   'netrwFileHandlers',
   'matchparen',
   'tarPlugin',
