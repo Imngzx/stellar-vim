@@ -23,7 +23,7 @@
       "src": "https://github.com/xzbdmw/colorful-menu.nvim"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "cord.nvim": {
@@ -52,7 +52,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "futa-ri.nvim": {
-      "rev": "d192eaa56657347d17071032911e5849da68f6a5",
+      "rev": "a7aa8f249596c3b01bd3db7ad59d7345f9001806",
       "src": "https://github.com/Imngzx/futa-ri.nvim"
     },
     "fzf-lua": {
@@ -64,7 +64,7 @@
       "src": "https://github.com/rebelot/heirline.nvim"
     },
     "imselect.nvim": {
-      "rev": "5cf33fa00ef311baed91ae986347d2f8f3def79d",
+      "rev": "e0d78b27bc09bbec9366f1517eff9e296c93c3ff",
       "src": "https://github.com/dirichy/imselect.nvim"
     },
     "jisho.nvim": {
@@ -97,7 +97,7 @@
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "neogit": {
-      "rev": "08e2f8f47de81ec9936633008ae6bbd9327a5fc5",
+      "rev": "0c367e58fd263505b97659343bbaa66abc0e6515",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "nvim-dap": {
@@ -137,7 +137,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -162,7 +162,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "1c1458073e28a0d4d17e383a54869955a745c84f",
+      "rev": "71853a9671a3a9e4c0f49c88ffdd11e46b304f97",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
@@ -170,11 +170,11 @@
       "src": "https://github.com/Imngzx/showkeys"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tiny-inline-diagnostic.nvim": {
-      "rev": "6e8ced487784ddc1e2dabf58a379b3d84b333b16",
+      "rev": "02804864ff560cf99be11ba4e5a0a7ef62f8593b",
       "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
     },
     "which-key.nvim": {
