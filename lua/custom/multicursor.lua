@@ -36,7 +36,7 @@ end
 local function toggle_follow_mode()
   local count = vim.v.count
   cmd('normal! ' .. (count > 0 and count or '') .. 'q=')
-  emit('Follow mode is ' .. (vim.bo.follow and 'ON' or 'OFF'))
+  emit('Follow mode is ' .. (vim.bo.follow and '`ON`' or '`OFF`'))
 end
 
 ---@param fmt string
