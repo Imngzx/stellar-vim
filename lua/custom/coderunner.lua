@@ -204,8 +204,10 @@ local function find_cargo_bin_name(cargo_toml, file_path)
   if not parsed then return nil end
 
   local block_name, block_path = nil, nil
+  local lines = parsed.lines
 
-  for _, line in ipairs(parsed.lines) do
+  for i = 1, #lines do
+    local line = lines[i]
     local inline_name, inline_path = line:match('name%s*=%s*"([^"]+)".-path%s*=%s*"([^"]+)"')
     if not inline_name then
       inline_path, inline_name = line:match('path%s*=%s*"([^"]+)".-name%s*=%s*"([^"]+)"')
@@ -233,7 +235,9 @@ local function find_package_name(cargo_toml)
   if not parsed then return nil end
 
   local in_package = false
-  for _, line in ipairs(parsed.lines) do
+  local lines = parsed.lines
+  for i = 1, #lines do
+    local line = lines[i]
     if line:match('^%s*%[package%]%s*$') then
       in_package = true
     elseif line:match('^%s*%[') then
