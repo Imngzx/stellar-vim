@@ -164,6 +164,7 @@ return {
 
   {
     'https://github.com/Imngzx/ascetic.nvim',
+    cond = false,
     event = { 'BufReadPost', 'BufNewFile' },
     keys = {
       { 'n', '<leader>ua', '<cmd>AsceticToggle<cr>', { desc = 'Toggle Ascetic' } },
