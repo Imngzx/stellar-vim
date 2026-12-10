@@ -1,7 +1,7 @@
 return {
   {
     'https://github.com/rebelot/heirline.nvim',
-    event = { 'BufReadPost', 'BufNewFile', 'BufEnter' },
+    event = { 'BufReadPost', 'BufNewFile', 'TermOpen' },
     config = function()
       local heirline = require('heirline')
       local utils = require('heirline.utils')
@@ -14,12 +14,14 @@ return {
         callback = function() utils.on_colorscheme(colors.setup_colors) end,
       })
 
-      require('libs.git').setup({
+      local git = require('libs.git')
+      git.setup({
         get_git_root = function(filepath)
           local ok, snacks = pcall(require, 'snacks')
           return ok and snacks.git.get_root(filepath) or nil
         end
       })
+      git.update_git_branch()
 
       local StatusLine = require('plugins.heirline.statusline')
       local TabLine = require('plugins.heirline.tabline')
