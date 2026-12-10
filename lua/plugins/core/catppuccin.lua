@@ -24,7 +24,6 @@ return {
         which_key = true,
         mini = true,
         treesitter_context = true,
-        dropbar = { enabled = true, color_mode = false },
         flash = true,
         dap = true,
         fzf = true
@@ -41,8 +40,6 @@ return {
           BlinkCmpSignatureHelpBorder = { bg = 'NONE', fg = colors.blue },
           WinBar = { bg = 'NONE' },
           WinBarNC = { bg = 'NONE' },
-          DropBarMenuNormalFloat = { bg = 'NONE' },
-          DropBarMenuBorder = { bg = 'NONE', fg = colors.surface1 },
           WhichKeyFloat = { bg = 'NONE' },
 
           SnacksIndentInactive = { fg = colors.surface1 },

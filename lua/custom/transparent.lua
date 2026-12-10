@@ -25,7 +25,6 @@ local config = {
     'BlinkCmpSignatureHelp', 'BlinkCmpSignatureHelpBorder',
     'LspInfoBorder', 'WhichKeyFloat',
     'WinBar', 'WinBarNC',
-    'DropBarMenuNormalFloat', 'DropBarMenuBorder',
   },
 
   exclude_groups = {},

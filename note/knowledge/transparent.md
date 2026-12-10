@@ -30,7 +30,7 @@
 | Option | Default | Description |
 |--------|---------|-------------|
 | `groups` | `Normal`, `NormalNC`, `SignColumn`, `LineNr`, syntax groups, … | Core groups to clear (replaced, not merged, if passed) |
-| `extra_groups` | Snacks picker, floats, Blink.cmp, WinBar, DropBar, … | Additional groups to clear |
+| `extra_groups` | Snacks picker, floats, Blink.cmp, WinBar, … | Additional groups to clear |
 | `exclude_groups` | `{}` | Groups never to clear (see gotchas) |
 | `on_clear` | no-op | Called after every `M.clear()` |
 | `auto_enable` | `nil` | `true`/`false` overrides the saved state at setup and writes it back |
