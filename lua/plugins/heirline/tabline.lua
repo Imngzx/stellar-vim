@@ -121,6 +121,8 @@ end
 -- =========================================================
 -- 🔄 4. 自动刷新钩子
 -- =========================================================
+local function redraw_tabline() vim.cmd('redrawtabline') end
+
 local aug = api.nvim_create_augroup('Heirline_Tabline_Redraw', { clear = true })
 api.nvim_create_autocmd(
   { 'VimEnter', 'UIEnter', 'BufAdd', 'BufDelete', 'BufWipeout', 'BufEnter', 'TabEnter', 'TabClosed',
@@ -131,9 +133,20 @@ api.nvim_create_autocmd(
         _state_pool[args.buf] = nil
       end
 
-      schedule(function() vim.cmd('redrawtabline') end)
+      schedule(redraw_tabline)
     end
   })
+api.nvim_create_autocmd('OptionSet', {
+  group = aug,
+  pattern = 'buflisted',
+  callback = function(args)
+    if args.buf and not get_opt_fast('buflisted', args.buf) then
+      _state_pool[args.buf] = nil
+    end
+
+    schedule(redraw_tabline)
+  end,
+})
 
 -- =========================================================
 -- 📁 5. 核心 Buffer 渲染块 (数据消费端)
