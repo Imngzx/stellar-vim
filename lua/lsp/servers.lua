@@ -197,7 +197,6 @@ M.tools = {
   'codelldb', -- C/C++/Rust debugger
   'debugpy', -- Python debugger
   'shellcheck', -- Shell linter (used by bashls)
-  'mpls', -- Markdown preview LSP
   'gomodifytags', -- Go struct tag modifier
   'impl', -- Go interface implementation generator
   'delve', -- Go debugger

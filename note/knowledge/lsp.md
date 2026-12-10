@@ -74,7 +74,7 @@ Commented out: `clangd`, `basedpyright`, `vtsls` (Vue).
 
 ### Mason tools (`M.tools`)
 
-`codelldb`, `debugpy`, `shellcheck`, `mpls`, `gomodifytags`, `impl`, `delve`.
+`codelldb`, `debugpy`, `shellcheck`, `gomodifytags`, `impl`, `delve`.
 
 ## LSP Manager (`lua/lsp/init.lua`, required as `lsp`)
 

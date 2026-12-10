@@ -69,29 +69,6 @@ return {
           end,
         }):map('<leader>um')
       end
-      -- mpls markdown preview keymap
-      if ok then
-        snacks.keymap.set('n', '<localleader>cz', function()
-          -- Use current buffer for root_dir detection
-          local buf = vim.api.nvim_get_current_buf()
-          vim.lsp.start({
-            name = 'mpls',
-            cmd = {
-              'mpls',
-              '--theme',
-              'dark',
-              '--enable-emoji',
-              '--enable-footnotes',
-            },
-            root_dir = vim.fs.root(buf, { '.marksman.toml', '.git' })
-              or vim.fn.getcwd(),
-            filetypes = { 'markdown' },
-          })
-        end, {
-          ft = 'markdown',
-          desc = '[LSP] Preview file',
-        })
-      end
     end,
   },
   {
