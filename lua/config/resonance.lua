@@ -10,7 +10,7 @@ if not vim.uv.fs_stat(pack_path) then
     pack_path }):wait()
 end
 
-vim.opt.rtp:prepend(pack_path)
+vim.cmd.packadd('resonance.nvim')
 
 -- =====================================================================
 -- 🚀 Configuration
@@ -34,7 +34,7 @@ resonance.setup({
       uninstall = 'dd',
       search = 'S',
       open_dir = 'D',
-      review = 'C',
+      restore = 'C',
       checkout = 'c',
       dag = 'A',
     },
