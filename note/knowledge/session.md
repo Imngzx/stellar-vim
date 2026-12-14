@@ -17,7 +17,7 @@ The workspace root is the nearest ancestor of the cwd containing `.git`, or the 
 
 **Fallback:** if `<workspace root>/.cache/nvim` cannot be created (e.g. Neovim launched from an unwritable directory such as `/etc`), the same layout is created under `stdpath('state')/persistence` instead. Session file names embed the full root path, so sessions from different fallback workspaces don't collide.
 
-Session files are named `<root>@@<branch>.vim`, with `/` and `:` in the root and branch replaced by `%`. The branch is read from `.git/HEAD`; a detached HEAD uses the first 7 characters of the commit hash, and a non-git root has no `@@` suffix.
+Session files are named from `<root>@@<branch>` (or `<root>` for a non-git root) slugified via `vim.fs.slug()` (falling back to replacing `/` and `:` with `%` on older Neovim versions), with a `.vim` extension. The branch is read from `.git/HEAD`; a detached HEAD uses the first 7 characters of the commit hash.
 
 `bpm.nvim` serializes tab names, per-tab buffer membership, and buffer ordering to an adjacent `.json` file (same name as the session). It is restored after the Vim session.
 

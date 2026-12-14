@@ -4,6 +4,7 @@ local api = vim.api
 local fn = vim.fn
 local uv = vim.uv
 local fs = vim.fs
+local fs_slug = fs.slug
 local bpm = require('libs.bpm')
 local nvim_list_bufs = api.nvim_list_bufs
 local nvim_buf_is_loaded = api.nvim_buf_is_loaded
@@ -71,9 +72,8 @@ end
 local function get_session_name()
   local root = persistence.root
   local branch = get_git_branch(root)
-  if branch ~= '' then branch = '@@' .. branch:gsub('[/:]', '%%') end
-
-  local name = root:gsub('[/:]', '%%') .. branch
+  local id = branch ~= '' and (root .. '@@' .. branch) or root
+  local name = fs_slug and fs_slug(id) or id:gsub('[/:]', '%%')
   return fs.joinpath(persistence.session_dir, name .. '.vim')
 end
 
