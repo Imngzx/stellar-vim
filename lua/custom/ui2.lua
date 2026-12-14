@@ -22,7 +22,7 @@ function M.setup()
     desc = 'ui2: title the message window',
     callback = function()
       pcall(nvim_win_set_config, nvim_get_current_win(), {
-        title = ' Messages ',
+        title = ' 󰋼 Messages ',
         title_pos = 'center',
       })
     end,
