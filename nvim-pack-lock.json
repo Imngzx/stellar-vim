@@ -23,7 +23,7 @@
       "src": "https://github.com/xzbdmw/colorful-menu.nvim"
     },
     "conform.nvim": {
-      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "cord.nvim": {
@@ -56,7 +56,7 @@
       "src": "https://github.com/Imngzx/futa-ri.nvim"
     },
     "fzf-lua": {
-      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "rev": "95fc5ce26f6be47d54817574589f91c3306dbbe2",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "heirline.nvim": {
@@ -97,7 +97,7 @@
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "neogit": {
-      "rev": "0c367e58fd263505b97659343bbaa66abc0e6515",
+      "rev": "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "nvim-dap": {
@@ -125,11 +125,11 @@
       "src": "https://github.com/kevinhwang91/nvim-hlslens"
     },
     "nvim-lint": {
-      "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+      "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -137,7 +137,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -162,7 +162,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "71853a9671a3a9e4c0f49c88ffdd11e46b304f97",
+      "rev": "adc9220d1ddab386114204479846e35fc8129004",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
@@ -170,7 +170,7 @@
       "src": "https://github.com/Imngzx/showkeys"
     },
     "snacks.nvim": {
-      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tiny-inline-diagnostic.nvim": {
