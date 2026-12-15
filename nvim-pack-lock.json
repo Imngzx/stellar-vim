@@ -129,7 +129,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -162,7 +162,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "1e8e47ebc687a23128b267b1441f194e7524ac0f",
+      "rev": "77f40bb9b5bb44aa0402ef7b90f1e2e2a7b54a2e",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
