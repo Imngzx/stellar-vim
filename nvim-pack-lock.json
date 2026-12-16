@@ -129,7 +129,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
+      "rev": "4a70d93bc331b7f6625072a3a688b3c2fffe0189",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
