@@ -50,10 +50,10 @@ M.servers = {
 
   -- ============ Complex servers (require config modules or formatters) ============
   -- [toml]
-  taplo = {
+  tombi = {
     false,
     mason = true,
-    formatter = { name = 'taplo', mason = false, ft = { 'toml' } }
+    formatter = { name = 'tombi', mason = false, ft = { 'toml' } }
   },
 
   -- [bash, sh]
