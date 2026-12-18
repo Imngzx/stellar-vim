@@ -100,41 +100,55 @@ map('n', 'mdd', '<cmd>delm!<cr>', { desc = 'Delete all markers' })
 -- - Native /, ?, *, # refill @/ and switch back to native search (+ hlslens
 --   in Normal mode once loaded).
 -- - In Visual/Operator-pending modes, n always searches forward and N backward.
+local function flash_repeat(key, opts, unfold)
+  local call = opts
+    and ("pcall(require('flash-any').search_repeat, %q, %s)"):format(key, opts)
+    or ("pcall(require('flash-any').search_repeat, %q)"):format(key)
+  local after = unfold
+    and 'if ok then pcall(vim.cmd.normal, { args = { "zv" }, bang = true }) else'
+    or 'if not ok then'
+  return '<Cmd>lua local ok, err = ' .. call .. '; ' .. after
+    .. ' if vim.fn.mode(1):sub(1, 2) == "no" then vim.cmd.normal({ args = { vim.keycode("<Esc>") }, bang = true }) end'
+    .. ' local msg = tostring(err)'
+    .. ' if not msg:find("E35", 1, true) and not msg:find("E486", 1, true) then error(err, 0) end'
+    .. ' end<CR>'
+end
+
 map('n', 'n', function()
-  if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return [[<Cmd>lua require('flash-any').search_repeat('n')<CR><Cmd>normal! zv<CR>]]
+  if vim.fn.getreg('/') == '' then
+    return package.loaded['flash-any'] and flash_repeat('n', nil, true) or ''
   end
   local lens = package.loaded['hlslens'] and [[<Cmd>lua require('hlslens').start()<CR>]] or ''
   return [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>normal! zv<CR>]] .. lens
 end, { expr = true, silent = true, desc = 'Next search result' })
 map('n', 'N', function()
-  if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return [[<Cmd>lua require('flash-any').search_repeat('N')<CR><Cmd>normal! zv<CR>]]
+  if vim.fn.getreg('/') == '' then
+    return package.loaded['flash-any'] and flash_repeat('N', nil, true) or ''
   end
   local lens = package.loaded['hlslens'] and [[<Cmd>lua require('hlslens').start()<CR>]] or ''
   return [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>normal! zv<CR>]] .. lens
 end, { expr = true, silent = true, desc = 'Prev search result' })
 map({ 'x', 'o' }, 'n', function()
   if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return "<Cmd>lua require('flash-any').search_repeat('n', { forward = true })<CR>"
+    return flash_repeat('n', '{ forward = true }')
   end
   return vim.v.searchforward == 1 and 'n' or 'N'
 end, { expr = true, desc = 'Next search result' })
 map({ 'x', 'o' }, 'N', function()
   if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return "<Cmd>lua require('flash-any').search_repeat('N', { forward = false })<CR>"
+    return flash_repeat('N', '{ forward = false }')
   end
   return vim.v.searchforward == 1 and 'N' or 'n'
 end, { expr = true, desc = 'Prev search result' })
 map({ 'n', 'x', 'o' }, 'gn', function()
   if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return "<Cmd>lua require('flash-any').search_repeat('gn')<CR>"
+    return flash_repeat('gn')
   end
   return 'gn'
 end, { expr = true, desc = 'Select next search match' })
 map({ 'n', 'x', 'o' }, 'gN', function()
   if package.loaded['flash-any'] and vim.fn.getreg('/') == '' then
-    return "<Cmd>lua require('flash-any').search_repeat('gN')<CR>"
+    return flash_repeat('gN')
   end
   return 'gN'
 end, { expr = true, desc = 'Select prev search match' })
