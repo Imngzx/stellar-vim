@@ -137,7 +137,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "dcd974bfc868509cefdee8260fb2b53f3bbed9ab",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -162,7 +162,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "resonance.nvim": {
-      "rev": "651138934879d8bf66160e6efc226b7153da12bf",
+      "rev": "ab307b4bf812cdd979092334306811f7f1a1adb7",
       "src": "https://github.com/Imngzx/resonance.nvim"
     },
     "showkeys": {
