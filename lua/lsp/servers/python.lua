@@ -1,14 +1,12 @@
 ---@type vim.lsp.Config
 
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-
--- Enforce UTF-16 offset encoding as the primary option
-capabilities = vim.tbl_deep_extend('force', capabilities, {
+-- Enforce UTF-16 offset encoding (merged over vim.lsp.config['*'] capabilities)
+local capabilities = {
   offsetEncoding = { 'utf-16' },
   general = {
     positionEncodings = { 'utf-16' },
   },
-})
+}
 
 return {
   ruff = {
