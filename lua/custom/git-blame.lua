@@ -71,9 +71,11 @@ local function time_ago(time)
   if hours < 24 then return hours .. (hours == 1 and ' hr ago' or ' hrs ago') end
   local days = math_floor(hours / 24)
   if days < 30 then return days .. (days == 1 and ' day ago' or ' days ago') end
-  local months = math_floor(days / 30)
-  if months < 12 then return months .. (months == 1 and ' mo ago' or ' mos ago') end
-  local years = math_floor(days / 365.25)
+  if days < 365 then
+    local months = math_max(1, math_floor(days / 30.4375))
+    return months .. (months == 1 and ' mo ago' or ' mos ago')
+  end
+  local years = math_max(1, math_floor(days / 365.25))
   return years .. (years == 1 and ' yr ago' or ' yrs ago')
 end
 
