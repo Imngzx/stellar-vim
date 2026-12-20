@@ -119,6 +119,12 @@ local function setup()
   Toggle.option('background', { off = 'light', on = 'dark', name = 'Dark Background' }):map(
     '<leader>uB')
   Toggle.inlay_hints():map('<leader>uh')
+  Toggle.new({
+    id = 'codelens',
+    name = 'CodeLens',
+    get = function() return vim.lsp.codelens.is_enabled({ bufnr = 0 }) end,
+    set = function(state) vim.lsp.codelens.enable(state, { bufnr = 0 }) end,
+  }):map('<leader>cc')
   Toggle.indent():map('<leader>ug')
   Toggle.dim():map('<leader>uD')
 end
