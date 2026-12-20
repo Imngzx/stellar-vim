@@ -46,6 +46,7 @@ M.servers = {
   fish_lsp = 'fish-lsp',
 
   -- [HTML]
+  html = 'html-lsp',
   emmet_language_server = 'emmet-language-server',
 
   -- ============ Complex servers (require config modules or formatters) ============
@@ -62,14 +63,6 @@ M.servers = {
     mason = true,
     mason_name = 'bash-language-server',
     formatter = { name = 'shfmt', mason = 'shfmt', ft = { 'sh', 'bash' } },
-  },
-
-  -- [HTML]
-  html = {
-    false,
-    mason = true,
-    mason_name = 'html-lsp',
-    formatter = { name = 'prettier', mason = 'prettier', ft = { 'html' } },
   },
 
   -- [c, c++]
@@ -134,7 +127,7 @@ M.servers = {
   qmlls6 = { 'qml', mason = false },
 
   -- luau (Roblox)
-  ['luau-lsp'] = { 'luau', mason = 'luau-lsp' },
+  ['luau-lsp'] = { 'luau', mason = true },
 
   -- [lua]
   lua_ls = {
@@ -187,7 +180,6 @@ M.servers = {
     mason = 'prettier',
     name = 'prettier',
   },
-  shfmt = { formatter_only = true, ft = { 'sh', 'bash' }, mason = 'shfmt', name = 'shfmt' },
   jq = { formatter_only = true, ft = { 'json' }, mason = 'jq', name = 'jq' },
   goimports = { formatter_only = true, ft = { 'go' }, mason = 'goimports', name = 'goimports' },
 }

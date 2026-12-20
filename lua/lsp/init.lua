@@ -24,29 +24,23 @@ local function is_tbl(spec)
 end
 
 M.enabled_servers = {}
-M.mason_tools = {}
 
---- Dedupe with reused seen table (closure)
+---@param list any[]
 ---@return any[]
-local function make_dedupe()
+local function dedupe(list)
   local seen = {}
-  ---@param list any[]
-  return function(list)
-    for k in next, seen do seen[k] = nil end
-    local unique = {}
-    local idx = 1
-    for i = 1, #list do
-      local item = list[i]
-      if not seen[item] then
-        seen[item] = true
-        unique[idx] = item
-        idx = idx + 1
-      end
+  local unique = {}
+  local idx = 1
+  for i = 1, #list do
+    local item = list[i]
+    if not seen[item] then
+      seen[item] = true
+      unique[idx] = item
+      idx = idx + 1
     end
-    return unique
   end
+  return unique
 end
-local dedupe = make_dedupe()
 
 
 --- Generic helper: build {ft = {names}} from a registry
@@ -139,12 +133,8 @@ end
 ---@param spec string|table|boolean
 local function register_server(name, spec)
   local config_module = get_config_module(spec)
-  local mason_pkg = get_mason_pkg(name, spec)
 
   table_insert(M.enabled_servers, name)
-  if is_mason_enabled(spec) and mason_pkg then
-    table_insert(M.mason_tools, mason_pkg)
-  end
 
   if not config_module then
     return
@@ -162,13 +152,13 @@ local function register_server(name, spec)
 end
 
 function M.setup()
+  M.enabled_servers = {}
   -- Direct hash traversal via next (zero allocations, LuaJIT optimized)
   for name, spec in next, servers.servers do
     if not (is_tbl(spec) and spec.formatter_only) then
       register_server(name, spec)
     end
   end
-  vim_list_extend(M.mason_tools, servers.tools)
 end
 
 --- Generate conform.nvim formatter config from registry
@@ -210,24 +200,18 @@ function M.get_mason_tools()
 
   -- Direct hash traversal via next (zero allocations, LuaJIT optimized)
   for name, spec in next, servers.servers do
-    if is_tbl(spec) and spec.formatter_only then
-      if is_mason_enabled(spec) and spec.mason then
-        table_insert(tools, spec.mason)
+    if is_mason_enabled(spec) then
+      local mason_pkg = get_mason_pkg(name, spec)
+      if mason_pkg then
+        table_insert(tools, mason_pkg)
       end
-    else
-      if is_mason_enabled(spec) then
-        local mason_pkg = get_mason_pkg(name, spec)
-        if mason_pkg then
-          table_insert(tools, mason_pkg)
-        end
-      end
+    end
 
-      local formatter = is_tbl(spec) and spec.formatter or nil
-      if formatter and formatter.mason and formatter.mason ~= false then
-        local mason_pkg = formatter.mason == true and (formatter.name or name) or formatter.mason
-        if mason_pkg then
-          table_insert(tools, mason_pkg)
-        end
+    local formatter = is_tbl(spec) and not spec.formatter_only and spec.formatter or nil
+    if formatter and formatter.mason then
+      local mason_pkg = formatter.mason == true and (formatter.name or name) or formatter.mason
+      if mason_pkg then
+        table_insert(tools, mason_pkg)
       end
     end
   end
@@ -243,6 +227,34 @@ function M.get_mason_tools()
   return dedupe(tools)
 end
 
+local function make_diagnostic_goto(next_diag, severity)
+  local sev = severity and vim_diagnostic_severity[severity] or nil
+  local dir = next_diag and 1 or -1
+  return function()
+    vim_diagnostic.jump({
+      count = dir * vim.v.count1,
+      severity = sev,
+      on_jump = function()
+        vim_diagnostic.open_float()
+      end,
+    })
+  end
+end
+
+local diag_next = make_diagnostic_goto(true)
+local diag_prev = make_diagnostic_goto(false)
+local diag_next_err = make_diagnostic_goto(true, 'ERROR')
+local diag_prev_err = make_diagnostic_goto(false, 'ERROR')
+local diag_next_warn = make_diagnostic_goto(true, 'WARN')
+local diag_prev_warn = make_diagnostic_goto(false, 'WARN')
+
+local function close_timer(timer)
+  if timer and not timer:is_closing() then
+    timer:stop()
+    timer:close()
+  end
+end
+
 function M.lsp_config()
   vim_lsp.enable(M.enabled_servers)
 
@@ -253,8 +265,8 @@ function M.lsp_config()
       local client = vim_lsp.get_client_by_id(args.data.client_id)
 
       if client and client:supports_method('textDocument/inlayHint') then
-        if not vim_lsp.inlay_hint.is_enabled({ bufnr = args.buf }) then
-          vim_lsp.inlay_hint.enable(true, { bufnr = args.buf })
+        if not vim_lsp.inlay_hint.is_enabled({ bufnr = bufnr }) then
+          vim_lsp.inlay_hint.enable(true, { bufnr = bufnr })
         end
       end
 
@@ -274,24 +286,13 @@ function M.lsp_config()
       map('i', '<C-k>', vim_lsp_buf_sign, 'Signature Help')
       map('n', '<leader>pl', '<cmd>che vim.lsp<cr>', '[Panel] LSP Info')
 
-      local diagnostic_goto = function(next, severity)
-        return function()
-          vim_diagnostic.jump({
-            count = (next and 1 or -1) * vim.v.count1,
-            severity = severity and vim_diagnostic_severity[severity] or nil,
-            on_jump = function()
-              vim_diagnostic.open_float()
-            end,
-          })
-        end
-      end
       map('n', '<leader>cl', vim_diagnostic.open_float, 'Line Diagnostics')
-      map('n', ']d', diagnostic_goto(true), 'Next Diagnostic')
-      map('n', '[d', diagnostic_goto(false), 'Prev Diagnostic')
-      map('n', ']e', diagnostic_goto(true, 'ERROR'), 'Next Error')
-      map('n', '[e', diagnostic_goto(false, 'ERROR'), 'Prev Error')
-      map('n', ']w', diagnostic_goto(true, 'WARN'), 'Next Warning')
-      map('n', '[w', diagnostic_goto(false, 'WARN'), 'Prev Warning')
+      map('n', ']d', diag_next, 'Next Diagnostic')
+      map('n', '[d', diag_prev, 'Prev Diagnostic')
+      map('n', ']e', diag_next_err, 'Next Error')
+      map('n', '[e', diag_prev_err, 'Prev Error')
+      map('n', ']w', diag_next_warn, 'Next Warning')
+      map('n', '[w', diag_prev_warn, 'Prev Warning')
     end,
   })
 
@@ -305,11 +306,7 @@ function M.lsp_config()
       local client_id = args.data and args.data.client_id
       if not client_id then return end
 
-      local prev = idle_stop_timers[client_id]
-      if prev then
-        prev:stop()
-        prev:close()
-      end
+      close_timer(idle_stop_timers[client_id])
 
       local timer = vim.uv.new_timer()
       if not timer then return end
@@ -318,10 +315,7 @@ function M.lsp_config()
         if idle_stop_timers[client_id] == timer then
           idle_stop_timers[client_id] = nil
         end
-        if not timer:is_closing() then
-          timer:stop()
-          timer:close()
-        end
+        close_timer(timer)
         local client = vim_lsp.get_client_by_id(client_id)
         if client and not client:is_stopped() and next(client.attached_buffers) == nil then
           client:stop()
@@ -330,7 +324,7 @@ function M.lsp_config()
     end,
   })
 
-  vim.diagnostic.config({
+  vim_diagnostic.config({
     virtual_text = false, --leave this with false when you using this plugin
     underline = true,
     update_in_insert = false,
