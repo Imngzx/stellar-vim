@@ -1,300 +1,264 @@
-# 🌠 Stellar:Vim - Speed and Modern
+<div align="center">
 
-> [!NOTE]
-> This is a fork of the original [author's](https://github.com/cworld1/nvim-config) config. His config is the bone of my config. So please have a look on his config too.
+# 🌠 Stellar:Vim
 
-> [!WARNING]
-> This configuration only runs on nvim nightly 0.13, also AI involved during development
+Speed and modern Neovim `0.13 nightly` configuration.
 
-## About
-
-This repository hosts my [NeoVim](https://neovim.io/) configuration for my daily life. Can't live without it :(
-
-Use this on **Linux** for best experience ฅ₍^•⩊ •マⳊ
-
-<https://github.com/user-attachments/assets/47e870a8-48a5-4d85-a613-c9dcf9103ba2>
+[![Neovim](https://img.shields.io/badge/Neovim-0.14_nightly-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://neovim.io/)
+[![Lua](https://img.shields.io/badge/Lua-LuaJIT-2C2D72?style=for-the-badge&logo=lua&logoColor=white)](https://www.lua.org/)
+[![resonance.nvim](https://img.shields.io/badge/Plugin_Manager-resonance.nvim-CBA6F7?style=for-the-badge&logo=neovim&logoColor=1E1E2E)](https://github.com/Imngzx/resonance.nvim)
+[![Dotfiles](https://img.shields.io/badge/Dotfiles-dian.files-89B4FA?style=for-the-badge&logo=arch-linux&logoColor=1E1E2E)](https://github.com/Imngzx/dian.files)
+[![License](https://img.shields.io/badge/License-Apache_2.0-F38BA8?style=for-the-badge&logo=apache&logoColor=1E1E2E)](LICENSE)
 
 ![Preview image](https://github.com/user-attachments/assets/9a469134-1fb6-4be4-b310-510057dea321)
 
+</div>
+
+---
+
+> [!NOTE]
+> This is a fork of the original [author's](https://github.com/cworld1/nvim-config) config. His config is the backbone of mine — please check out his repo too!
+
+> [!WARNING]
+> This configuration **only** runs on **Neovim 0.13 nightly**. AI was also involved during development.
+
+## About
+
+This repository hosts my daily-driver [Neovim](https://neovim.io/) configuration — can't live without it :(
+
+Use this on **Linux** for the best experience ฅ₍^•⩊ •マⳊ
+
+<https://github.com/user-attachments/assets/47e870a8-48a5-4d85-a613-c9dcf9103ba2>
+
 | ![Preview image](https://github.com/user-attachments/assets/d320b9b2-b3d1-479d-a092-96c5b6d3fa59) | ![Preview image](https://github.com/user-attachments/assets/dcd7d37b-3443-4fd0-9a0e-8512d927f1e5) |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-
+| --- | --- |
 | ![Preview image](https://github.com/user-attachments/assets/75fd8e84-747e-4c48-93d1-0154aa0b94a7) | ![Preview image](https://github.com/user-attachments/assets/6c84841c-fb4f-4a1d-a34d-85528bec0cb5) |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-
 | ![Discord Presence](https://github.com/user-attachments/assets/2f496144-e675-4558-8bd6-bbc80e9e025f) | ![Preview image](https://github.com/user-attachments/assets/e4825e61-861c-4641-a3d9-b1a3d1074ab9) |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+
+---
+
+## Quick Info
+
+| Setting | Value |
+| --- | --- |
+| **Neovim Version** | `0.13 nightly` |
+| **Plugin Manager** | [`resonance.nvim`](https://github.com/Imngzx/resonance.nvim) (a `vim.pack` wrapper) |
+| **LSP** | `nvim-lspconfig` + unified registry |
+| **Leader Key** | `Space` |
+| **Default Lua LSP** | `lua_ls` |
+
+---
 
 ## Features
 
-### Summarization
+### Highlights
 
-- **Speed.** Less than **30ms** to start, **tested on i7-7700hq.**
-- **Simple.** LSP configuration design is very human
-- **Modern.** **Only** runs on `nightly 0.13` version.
-- **Modular.** Easy for maintenance.
-- **Unstable.** _Stable configuration_ will **RUINS** the dev experience.
-- **Powerful.** Full functionality to code, supports cjk.
-- **Beautiful.** Author really puts effort on it's UI.
-- **Minimalist.** Less plugins but more features.
-- **Intelligence.** Code completion knew what to suggest next
-- **Performance.** Heavy optimizations are involved.
+- **Speed.** Less than **30ms** startup time (**tested on i7-7700HQ**).
+- **Simple.** LSP configuration design is very human.
+- **Modern.** **Only** targets `nightly 0.13`.
+- **Modular.** Cleanly structured and easy to maintain.
+- **Unstable.** _Stable configurations_ will **RUIN** the dev experience.
+- **Powerful.** Full coding workflow with CJK support.
+- **Beautiful.** Real effort put into its UI.
+- **Minimalist.** Fewer plugins, more features.
+- **Intelligent.** Code completion knows what to suggest next.
+- **Performance.** Heavy optimizations throughout.
 
-### Remarkable Recent Improvements
+### Unified LSP Configuration
 
 ![Preview image](https://github.com/user-attachments/assets/ee38211b-9b58-4b4d-890f-ea82bc7f783f)
 
-Made LSP configuration and installation more effortless by making it declarative and unified.
+LSP installation and configuration are declarative and unified:
 
-- `lua/lsp/servers.lua` handles LSP installation and registering.
-- `lua/lsp/servers/*.lua` handles custom LSP configuration. W/o this, it will revert back to [nvim-lspconfig's](https://github.com/neovim/nvim-lspconfig) default config
-- `lua/lsp/init.lua` the **BOSS** behind this LSP configuration system.
+- `lua/lsp/servers.lua` — single registry for LSP servers, formatters, linters, and Mason tools.
+- `lua/lsp/servers/*.lua` — per-server overrides; without one, it falls back to [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) defaults.
+- `lua/lsp/init.lua` — the **BOSS** behind this LSP system.
 
-### Remarkable Plugin
+### Featured Plugin: `jisho.nvim`
 
 ![Preview image](https://github.com/user-attachments/assets/12148776-0d18-4a3f-b893-427aaca43333)
 
-This plugin called [jisho.nvim](https://github.com/Imngzx/jisho.nvim). This can be triggered by pressing `<leader>tj`. It's main purpose is to **use** [jisho's API](https://jisho.org) inside NeoVim, and give access to users for searching words in Japanese or English.
+[jisho.nvim](https://github.com/Imngzx/jisho.nvim) (triggered with `<leader>tj`) brings [Jisho's API](https://jisho.org) directly into Neovim so you can look up Japanese or English words without leaving your editor.
 
-### What Makes This Configuration Interesting?
+### Power Mode Detection & Dual Picker
 
 ![Preview image](https://github.com/user-attachments/assets/1283e31e-6dc3-47c2-99ae-7a0781bc117c)
 
 | ![Preview image](https://github.com/user-attachments/assets/23a32d87-acce-4918-a23a-933225b84843) | ![Preview image](https://github.com/user-attachments/assets/a7221cce-8d9f-43b0-8cbf-411e3689b8ed) |
-| -------------- | --------------- |
+| --- | --- |
 
-Yes, you're right. It's power mode detection and dual picker config!
+**Why does this exist?** On power-saver mode, `snacks.picker` often dropped frames on my laptop, while `fzf-lua` stayed smooth. Stellar:Vim automatically detects power state and switches to `fzf-lua` on battery / power-saver mode.
 
-#### Cause of this feature exists in my config
-
-In my use case, frame drops are often happened here when power-saver mode is enabled.
-But fzf-lua didn't have any frame drops.
-So I use fzf-lua instead of snacks during power-saver mode.
+---
 
 ## Extras
 
-- List of features that became **Pluginless**
-  - [x] [incline.nvim](https://github.com/b0o/incline.nvim)
-  - [x] [vim-suda](https://github.com/lambdalisue/vim-suda)
-  - [x] [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
-  - [x] [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-  - [x] [todo-comments](https://github.com/folke/todo-comments.nvim) (Key: `<Leader>st`)
-  - [x] [fidget.nvim](https://github.com/j-hui/fidget.nvim)
-  - [x] [mini.surround](https://github.com/nvim-mini/mini.surround)
-  - [x] [mini.pairs](https://github.com/nvim-mini/mini.pairs)
-  - [x] [aerial.nvim](https://github.com/stevearc/aerial.nvim) (Key: `<Leader>co`)
-  - [x] [trouble.nvim](https://github.com/folke/trouble.nvim) (Key: `<Leader>cD`)
-  - [x] [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) (Key: `<Leader>fy`)
-  - [x] [git-blame.nvim](https://github.com/f-person/git-blame.nvim.git) (Key: `<Leader>uB`)
-  - [x] [persistence.nvim](https://github.com/folke/persistence.nvim)
-  - [x] [im-select.nvim](https://github.com/keaising/im-select.nvim)
-  - [x] [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)
+### Features Made Pluginless
 
-- List of self made plugins:
-  - [x] [**Resonance.nvim**](https://github.com/Imngzx/resonance.nvim)
+- [x] [incline.nvim](https://github.com/b0o/incline.nvim)
+- [x] [vim-suda](https://github.com/lambdalisue/vim-suda)
+- [x] [todo-comments.nvim](https://github.com/folke/todo-comments.nvim) (`<Leader>st`)
+- [x] [fidget.nvim](https://github.com/j-hui/fidget.nvim)
+- [x] [mini.surround](https://github.com/nvim-mini/mini.surround)
+- [x] [mini.pairs](https://github.com/nvim-mini/mini.pairs)
+- [x] [aerial.nvim](https://github.com/stevearc/aerial.nvim) (`<Leader>co`)
+- [x] [trouble.nvim](https://github.com/folke/trouble.nvim) (`<Leader>cD`)
+- [x] [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) (`<Leader>fy`)
+- [x] [git-blame.nvim](https://github.com/f-person/git-blame.nvim) (`<Leader>ub`)
+- [x] [persistence.nvim](https://github.com/folke/persistence.nvim)
+
+### Consolidated into `heirline.nvim`
+
+- [x] [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
+- [x] [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
+- [x] [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)
+
+### Self-Made & Modded Plugins
+
+- **Self-made:**
+  - [x] [**resonance.nvim**](https://github.com/Imngzx/resonance.nvim)
   - [x] [jisho.nvim](https://github.com/Imngzx/jisho.nvim)
   - [x] [ascetic.nvim](https://github.com/Imngzx/ascetic.nvim)
-
-- List of self modded plugins:
+  - [x] [futa-ri.nvim](https://github.com/Imngzx/futa-ri.nvim)
+- **Self-modded:**
   - [x] [showkeys](https://github.com/Imngzx/showkeys)
 
+---
+
+## Startup Profiling
+
 > [!TIP]
-> Can test launch speed with:
+> Measure launch speed with any of the following methods:
 
 ```sh
-~
-❯ nvim --startuptime nvim_speed.log +q && nvim nvim_speed.log
+# Built-in startuptime log
+nvim --startuptime nvim_speed.log +q && nvim nvim_speed.log
 
-# or
+# Using vim-startuptime
+go install github.com/rhysd/vim-startuptime@latest
+vim-startuptime -vimpath nvim -warmup 3 -count 200
 
-~
-❯ go install github.com/rhysd/vim-startuptime@latest
-# then
-~
-❯ vim-startuptime -vimpath nvim -warmup 3 -count 200
-# or treat it as config2
-❯ NVIM_APPNAME=stellar-vim vim-startuptime -vimpath nvim -warmup 3 -count 200
+# Or with a separate NVIM_APPNAME
+NVIM_APPNAME=stellar-vim vim-startuptime -vimpath nvim -warmup 3 -count 200
 
-# or
-
-~
-❯ PROF=1 nvim
-
-#NOTE: if you on windows, please:
-❯ $env:PROF="1"; nvim # for pwsh
-
-❯ set PROF=1 && nvim # for cmd
+# Built-in Snacks profiler (Linux / macOS)
+PROF=1 nvim
 ```
 
-## Info
+```powershell
+# Built-in Snacks profiler (Windows PowerShell)
+$env:PROF="1"; nvim
+```
 
-- Supported nvim version: `0.13 nightly`
-- Plugin manager: `resonance.nvim`, a `vim.pack` wrapper
-- Language server protocol: `nvim-lspconfig`
-- Leader key: `Space`
-- Default LSP for Lua-language: `lua_ls`
+```cmd
+:: Built-in Snacks profiler (Windows cmd)
+set PROF=1 && nvim
+```
 
-> [!NOTE]
-> If you want to see the file structure of my config, please use `tree` in terminal
+---
 
 ## Installation
 
-### Making sure you've **installed**
+### Prerequisites
 
-- [NeoVim-nightly 0.13 latest commit](https://github.com/neovim/neovim/releases/nightly) (can be installed via bob)
+#### Core
+
+- [Neovim 0.13 nightly (latest commit)](https://github.com/neovim/neovim/releases/nightly) (can be installed via `bob`)
 - `git`
-- `tree-sitter-cli`
-- `gcc`
-- `make`, for plugins that build themselves (e.g. `flash-any.nvim`)
-- `curl`, `unzip`, `tar`, `gzip`, used by Mason to install LSP servers and tools
-- `node` + `npm`, for Mason's JS-based servers and `telegram.nvim`
-- `yarn`, for `markdown-preview.nvim` (browser preview)
-- `wl-clipboard` on **Linux**
-- `ripgrep`
-- `inotify-tools`
-- `fd`
-- `yazi`
-- `lazygit`
-- `python`
-- `pandoc` for pasting rich text as markdown `<leader>cp`
-- `fcitx5` on **Linux**
-- `im-select` for **WSL**
-- `tdlib`, `npm`, `kitty`||`ghostty` on **Linux** and **MacOS**, for [**ChuYanLon/telegram.nvim**](https://github.com/ChuYanLon/telegram.nvim)
-- `tectonic` on **Linux** and **MacOS**, optional for latex rendering
-- `clice` as LSP for C and CPP
-- `vim-startuptime,` optional
-- `kitty`||`ghostty` on **Linux** and **MacOS**, for image support
-- `gpg`, optional, lets Neogit verify signed commits
+- `gcc` & `make` — for treesitter parsers and native plugin builds (e.g., `flash-any.nvim`)
+- `tree-sitter-cli` — for `nvim-treesitter` parser compilation
+- `ripgrep` & `fd` — for pickers and zettel search
+- `curl`, `unzip`, `tar`, `gzip` — used by Mason to install LSP servers and tools
+- `node` + `npm` — for Mason's JS-based servers and `telegram.nvim`
 
-### How To Install System Dependencies?
+#### Platform & Optional Tools
 
-#### **How to install tdlib? (On Linux)**
+| Tool | Platform | Purpose |
+| --- | --- | --- |
+| `wl-clipboard` | Linux (Wayland) | System clipboard |
+| `inotify-tools` | Linux | File watching |
+| `fcitx5` | Linux | Input method switching (`imselect.nvim`) |
+| `im-select` | WSL / Windows | Input method switching (`imselect.nvim`) |
+| `python` | All | Python LSP, `venv-selector`, and `scripts.py` |
+| `yarn` | All | `markdown-preview2.nvim` browser preview |
+| `yazi`, `lazygit` | All | File manager (`<leader>fy`) and Git TUI |
+| `pandoc` | All | Paste rich text as Markdown (`<leader>cp`) |
+| `gpg` | All | Neogit signed commit verification |
+| `kitty` or `ghostty` | Linux / macOS | Image support and `telegram.nvim` |
+| `tdlib` | Linux / macOS | [ChuYanLon/telegram.nvim](https://github.com/ChuYanLon/telegram.nvim) |
+| `tectonic` | Linux / macOS | LaTeX rendering |
+| `clangd` | All | C/C++ LSP (auto-installed via Mason if missing) |
+| `vim-startuptime` | All | Startup benchmarking |
 
-```fish
-
-~ 23s
-❯ cd /tmp
-
-/tmp
-❯ git clone https://github.com/tdlib/td.git
-  cd td
-  mkdir build && cd build
-  cmake -DCMAKE_BUILD_TYPE=Release \
-          -DCMAKE_INSTALL_PREFIX=~/.local \
-          -DCMAKE_CXX_FLAGS="-O2 -g0" \
-          ..
-  cmake --build . --target install -j$(nproc)
-
-```
-
-#### How to install im-select?
-
-1. Open powershell, then:
+<details>
+<summary><strong>How to install <code>tdlib</code> (Linux)</strong></summary>
 
 ```sh
-# If you're a normal user:
-~
-❯ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-  Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
-
-# or
-
-# If you're administrator, use this workaround:
-~
-❯ irm get.scoop.sh -outfile 'install.ps1'
-  .\install.ps1 -RunAsAdmin [-OtherParameters ...]
-
-
-# then restart terminal
- 
-##################################
-
-~
-❯ scoop install git 
-  scoop bucket add im-select https://github.com/daipeihust/im-select
-  scoop update
-
-  # 2. Install the im-select package
-  scoop install im-select
-
+cd /tmp
+git clone https://github.com/tdlib/td.git
+cd td
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX="$HOME/.local" \
+      -DCMAKE_CXX_FLAGS="-O2 -g0" \
+      ..
+cmake --build . --target install -j"$(nproc)"
 ```
 
-#### How To Install clice? (for education usage)
+</details>
+
+<details>
+<summary><strong>How to install <code>im-select</code> (Windows / WSL)</strong></summary>
+
+Open PowerShell and install Scoop first:
+
+```powershell
+# Normal user
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+
+# Or as Administrator
+irm get.scoop.sh -outfile 'install.ps1'
+.\install.ps1 -RunAsAdmin
+```
+
+Restart your terminal, then install `im-select`:
+
+```powershell
+scoop install git
+scoop bucket add im-select https://github.com/daipeihust/im-select
+scoop update
+scoop install im-select
+```
+
+</details>
+
+
+### Install the Config
+
+**Linux / macOS:**
 
 ```sh
-~
-❯ cd ~/.local/bin/
-
-# get the installation link for clice in the github release page
-~/.local/bin
-❯ curl -L -o ~/.local/bin/clice.tar.gz https://github.com/clice-io/clice/releases/download/v0.1.2026101607/clice-0.1.2026101607.x86_64-unknown-linux-gnu.tar.gz
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0
-100 24.50M 100 24.50M   0      0 35.22M      0                              0
-
-~/.local/bin
-❯ tar -xvf clice-0.1.2026101607.x86_64-unknown-linux-gnu.tar.gz
-
-# it's gonna be sooo many dialogues later, dun worry
-
-~/.local/bin
-❯ sudo mv clice/bin/clice /usr/local/bin/clice
-[sudo] password for alice:
-
-
-# verify installation
-~/.local/bin
-❯ clice
-A C++ development toolkit built on LLVM/Clang
-
-Subcommands:
-  serve       Start LSP server
-  query       Ask the persisted index about the workspace
-  refactor    Rewrite the workspace's sources through the persisted index
-  index       Index a workspace ahead of time
-  lint        Lint C++ source files
-  format      Format C++ source files
-  inspect     Run a feature on a source file and print raw results as JSON
-  scan        Scan the project's include and module dependencies
-  analyze     Analyze the indexed workspace for refactoring
-  modularize  Wrap a partition's libraries as modules over their headers, rewrite its program modules into module units, or merge the wrappings of several build configurations
-
-# verify installation
-~/.local/bin
-❯ which clice
-/usr/local/bin/clice
-
-~/.local/bin
-❯ rm -rf  clice/ clice.tar.gz
-
+git clone https://github.com/Imngzx/stellar-vim.git "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+nvim
 ```
 
-### Config Installation
+**Windows (PowerShell):**
 
-_For Windows:_
-
-```bash
+```powershell
 git clone https://github.com/Imngzx/stellar-vim.git "${env:LOCALAPPDATA}\nvim"
 nvim
 ```
 
-_For \*nix:_
+After launching Neovim, press `<Leader>pm` to open Mason and automatically install all configured LSP servers, formatters, and linters. (Running `:Mason` directly opens the panel without triggering auto-install.)
 
-```bash
-git clone https://github.com/Imngzx/stellar-vim.git $XDG_CONFIG_HOME/nvim
-nvim
-```
+Then have fun!
 
-After steps above, please `<Leader>pm` or `:Mason` to open Mason panel, it'll handle auto install as soon as you open it.
+---
 
-Then please having fun!
+## Adding Plugins
 
-### Adding Plugins
-
-Plugins are **auto-imported**, the same idea as lazy.nvim's `import`. You
-never edit a plugin list: drop a file into `lua/plugins/` that **returns** its
-spec, restart, and resonance.nvim installs and lazy-loads it.
+Plugins are **auto-imported** (similar to `lazy.nvim`'s `import`). Drop a file into `lua/plugins/` that **returns** its spec, restart Neovim, and `resonance.nvim` installs and lazy-loads it.
 
 ```lua
 -- lua/plugins/jisho.lua
@@ -308,52 +272,54 @@ return {
 }
 ```
 
-A file can also return a list of specs `return { { ... }, { ... } }` (see
-`lua/plugins/ui.lua`).
+A file can also return a list of specs `return { { ... }, { ... } }` (see `lua/plugins/ui.lua`).
 
-| Put the file in | Loaded | For |
-|---|---|---|
-| `lua/plugins/` | after startup (`VeryLazy`) | almost everything |
-| `lua/plugins/core/` | at startup, highest `priority` first | theme and core UI only |
+| Directory | Loaded | Use For |
+| --- | --- | --- |
+| `lua/plugins/` | After startup (`VeryLazy`) | Almost everything |
+| `lua/plugins/core/` | At startup, highest `priority` first | Theme and core UI only |
 
-- **Disable a plugin:** add `cond = false` to its spec (or a function, e.g.
-  `cond = require('libs.power').is_ac` to load it only on AC power). Don't
-  delete the file.
-- **Big configs:** use a folder with an `init.lua` that returns the spec
-  (`lua/plugins/heirline/`); other files in that folder are just helpers.
-- **Remove a plugin:** delete its file, then `:Resonance` (`<leader>pL`) to
-  see what's still installed.
-- More details: [`note/knowledge/resonance.md`](note/knowledge/resonance.md).
+- **Disable a plugin:** add `cond = false` (or a predicate such as `cond = require('libs.power').is_ac`) instead of deleting the file.
+- **Large configs:** use a folder with an `init.lua` returning the spec (e.g., `lua/plugins/heirline/`); sibling files are helpers and won't be auto-imported.
+- **Remove a plugin:** delete its spec file, then run `:Resonance` (`<leader>pL`) to inspect what's still installed.
+- **More details:** [`note/knowledge/resonance.md`](note/knowledge/resonance.md).
 
-### Config Managing
+---
 
-As you can see there's a python script in this config, this is still experimental but I hope it helps.
+## Managing the Config
 
-```bash
+This repo includes an experimental helper script (`scripts.py`):
 
-# use these at your own risk, feel free to make issues and pr
-python3 scripts.py update                     # Git pull --rebase --autostash
+```sh
+# Use at your own risk — issues and PRs are welcome!
+python3 scripts.py update                     # git pull --rebase --autostash
 python3 scripts.py clean --force              # Remove plugins (site/pack) & resonance state
 python3 scripts.py both --force               # Update + clean
 python3 scripts.py uninstall --force --force  # FULL UNINSTALL (double --force for safety)
-
 ```
+
+---
 
 ## Project Structure
 
-- `init.lua`: entry point
-- `lua/config/`: basic settings
-- `lua/custom/`: custom tools & features, gems happens here
-- `lua/libs/`: shared libraries
-- `lua/lsp/servers.lua` & `lua/lsp/servers/*.lua`: LSP installation & configuration for separate languages
-- `lua/plugins/`: plugin specs, one file each, auto-imported after startup
-- `lua/plugins/core/`: theme & core UI specs, imported at startup
-- `lua/plugins/<plugin_name>/`: plugin configurations (**BIG**, entry is `init.lua`)
+> [!NOTE]
+> Run `tree` in your terminal to inspect the full file tree.
+
+- `init.lua` — entry point
+- `lua/config/` — core options, keymaps, autocmds, and `resonance.lua`
+- `lua/custom/` — custom tools & features (where the gems happen)
+- `lua/libs/` — shared helper libraries
+- `lua/lsp/servers.lua` & `lua/lsp/servers/*.lua` — unified LSP registry and per-language overrides
+- `lua/plugins/` — plugin specs, one per file, auto-imported after startup
+- `lua/plugins/core/` — theme & core UI specs, imported at startup
+- `lua/plugins/<plugin_name>/` — multi-file plugin configs (entry point: `init.lua`)
+
+---
 
 ## Contributions
 
-As the author is only a beginner in learning it, there are obvious mistakes in his notes. Readers are also invited to make a lot of mistakes. In addition, you are welcome to use PR or Issues to improve them.
+Since I'm still learning, there are bound to be mistakes in this config and its notes. Feel free to point them out or open an issue / PR to help improve it!
 
 ## License
 
-This project is licensed under the Apache 2.0 License.
+This project is licensed under the [Apache 2.0 License](LICENSE).
