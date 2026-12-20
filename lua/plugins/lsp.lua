@@ -143,8 +143,17 @@ return {
     dependencies = {
       'https://github.com/rafamadriz/friendly-snippets',
     },
-    event = { 'InsertEnter', 'CmdlineEnter' },
+    event = { 'BufReadPre', 'BufNewFile', 'InsertEnter', 'CmdlineEnter' },
     setup = function()
+      local menu_labels = {
+        lsp = '[LSP]',
+        buffer = '[Buffer]',
+        snippets = '[Snippets]',
+        path = '[Path]',
+        lazydev = '[LazyDev]',
+        telegram = '[Telegram]',
+      }
+
       require('blink.cmp').setup({
 
         enabled = function()
@@ -176,7 +185,7 @@ return {
 
         signature = {
           window = {
-            border = { 'rounded' },
+            border = 'rounded',
           },
         },
 
@@ -192,12 +201,12 @@ return {
                 '─', '╮', '│', '╯', '─', '╰', '│',
               },
               winhighlight =
-              'Normal:Normal,FloatBorder:FloatBorder,CursorLine:BlinkCmpDocCursorLine,Search:None',
+              'Normal:Normal,FloatBorder:BlinkCmpDocBorder,Search:None',
             }
           },
           menu = {
             winhighlight =
-            'Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None',
+            'Normal:BlinkCmpDoc,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None',
             scrollbar = true,
             auto_show_delay_ms = 200,
             border = {
@@ -218,15 +227,7 @@ return {
                 },
                 menu = {
                   text = function(ctx)
-                    local menu_labels = {
-                      lsp = '[LSP]',
-                      buffer = '[Buffer]',
-                      snippets = '[LuaSnip]',
-                      path = '[Path]',
-                      lazydev = '[LazyDev]',
-                      telegram = '[Telegram]',
-                    }
-                    return menu_labels[ctx.source_name] or ('[' .. ctx.source_name .. ']')
+                    return menu_labels[ctx.source_id] or ('[' .. ctx.source_name .. ']')
                   end,
                   highlight = 'Comment',
                 },
