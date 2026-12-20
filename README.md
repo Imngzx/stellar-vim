@@ -2,7 +2,7 @@
 
 # 🌠 Stellar:Vim
 
-Speed and modern Neovim `0.13 nightly` configuration.
+Speed and modern Neovim `0.14 nightly` configuration.
 
 [![Neovim](https://img.shields.io/badge/Neovim-0.14_nightly-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/Lua-LuaJIT-2C2D72?style=for-the-badge&logo=lua&logoColor=white)](https://www.lua.org/)
@@ -20,7 +20,7 @@ Speed and modern Neovim `0.13 nightly` configuration.
 > This is a fork of the original [author's](https://github.com/cworld1/nvim-config) config. His config is the backbone of mine — please check out his repo too!
 
 > [!WARNING]
-> This configuration **only** runs on **Neovim 0.13 nightly**. AI was also involved during development.
+> This configuration **only** runs on **Neovim 0.14 nightly**. AI was also involved during development.
 
 ## About
 
@@ -41,7 +41,7 @@ Use this on **Linux** for the best experience ฅ₍^•⩊ •マⳊ
 
 | Setting | Value |
 | --- | --- |
-| **Neovim Version** | `0.13 nightly` |
+| **Neovim Version** | `0.14 nightly` |
 | **Plugin Manager** | [`resonance.nvim`](https://github.com/Imngzx/resonance.nvim) (a `vim.pack` wrapper) |
 | **LSP** | `nvim-lspconfig` + unified registry |
 | **Leader Key** | `Space` |
@@ -55,7 +55,7 @@ Use this on **Linux** for the best experience ฅ₍^•⩊ •マⳊ
 
 - **Speed.** Less than **30ms** startup time (**tested on i7-7700HQ**).
 - **Simple.** LSP configuration design is very human.
-- **Modern.** **Only** targets `nightly 0.13`.
+- **Modern.** **Only** targets `nightly 0.14`.
 - **Modular.** Cleanly structured and easy to maintain.
 - **Unstable.** _Stable configurations_ will **RUIN** the dev experience.
 - **Powerful.** Full coding workflow with CJK support.
@@ -163,7 +163,7 @@ set PROF=1 && nvim
 
 #### Core
 
-- [Neovim 0.13 nightly (latest commit)](https://github.com/neovim/neovim/releases/nightly) (can be installed via `bob`)
+- [Neovim 0.14 nightly (latest commit)](https://github.com/neovim/neovim/releases/nightly) (can be installed via `bob`)
 - `git`
 - `gcc` & `make` — for treesitter parsers and native plugin builds (e.g., `flash-any.nvim`)
 - `tree-sitter-cli` — for `nvim-treesitter` parser compilation
@@ -232,7 +232,6 @@ scoop install im-select
 ```
 
 </details>
-
 
 ### Install the Config
 
