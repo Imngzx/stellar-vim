@@ -187,7 +187,10 @@ return {
           documentation = {
             auto_show = true,
             window = {
-              border = 'rounded',
+              border = {
+                { '', 'DiagnosticInfo' },
+                '─', '╮', '│', '╯', '─', '╰', '│',
+              },
               winhighlight =
               'Normal:Normal,FloatBorder:FloatBorder,CursorLine:BlinkCmpDocCursorLine,Search:None',
             }
@@ -197,7 +200,10 @@ return {
             'Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None',
             scrollbar = true,
             auto_show_delay_ms = 200,
-            border = 'rounded',
+            border = {
+              { '󱐋', 'DiagnosticWarn' },
+              '─', '╮', '│', '╯', '─', '╰', '│',
+            },
             draw = {
               align_to = 'cursor',
               columns = { { 'kind_icon' }, { 'label', gap = 1 }, { 'menu', gap = 1 } },
