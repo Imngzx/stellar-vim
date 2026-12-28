@@ -148,6 +148,28 @@ M.servers = {
   },
   ty = { 'python', mason = true, config_key = 'ty' },
 
+  -- [nix]
+  -- Prefer nixd when installed (NixOS / pkgs.nixd); fall back to nil_ls via Mason
+  nixd = have_exe('nixd') == 1 and {
+    false,
+    mason = false,
+    formatter = {
+      name = 'nixfmt',
+      mason = have_exe('nixfmt') == 0 and 'nixfmt' or false,
+      ft = { 'nix' },
+    },
+  } or nil,
+  nil_ls = have_exe('nixd') == 0 and {
+    false,
+    mason = have_exe('nil') == 0,
+    mason_name = 'nil',
+    formatter = {
+      name = 'nixfmt',
+      mason = have_exe('nixfmt') == 0 and 'nixfmt' or false,
+      ft = { 'nix' },
+    },
+  } or nil,
+
   -- [markdown]
   rumdl = {
     'markdown',
@@ -199,6 +221,8 @@ M.tools = {
 M.linters = {
   htmlhint = { ft = { 'html' }, mason = 'htmlhint' },
   golangcilint = { ft = { 'go' }, mason = 'golangci-lint' },
+  statix = { ft = { 'nix' }, mason = have_exe('statix') == 0 and 'statix' or false },
+  deadnix = have_exe('deadnix') == 1 and { ft = { 'nix' }, mason = false } or nil, -- not in Mason
 }
 
 return M
