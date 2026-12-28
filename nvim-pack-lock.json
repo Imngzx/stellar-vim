@@ -6,7 +6,7 @@
       "version": "1.0.0 - 2.0.0"
     },
     "bpm.nvim": {
-      "rev": "b4fa2eb4e26f1f33f76dd1f8277c287989586d9b",
+      "rev": "74fb8ece1deecd62adb4549b339a1da239bc6562",
       "src": "https://github.com/aurora0x27/bpm.nvim"
     },
     "budoux.lua": {
@@ -129,7 +129,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
+      "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -137,7 +137,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
+      "rev": "d86b5a1fd44471614162e03af641480136472313",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -146,7 +146,7 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-ufo": {
-      "rev": "ab3eb124062422d276fae49e0dd63b3ad1062cfc",
+      "rev": "36676edc8862bca33ff323fb7b9d4635ec140f5e",
       "src": "https://github.com/kevinhwang91/nvim-ufo"
     },
     "plenary.nvim": {
