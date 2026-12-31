@@ -72,9 +72,8 @@
       "src": "https://github.com/Imngzx/jisho.nvim"
     },
     "lazydev.nvim": {
-      "rev": "eeedcbcf4df71e0d0d9339824c3c3285e42977bc",
-      "src": "https://github.com/DrKJeff16/lazydev.nvim",
-      "version": "'fix/uri-deprecations'"
+      "rev": "0583847fc59842925555f133113fe920dbce07c8",
+      "src": "https://github.com/folke/lazydev.nvim"
     },
     "markdown-preview2.nvim": {
       "rev": "a6ae7a27bc1700955668cd7c353c32106e0a4adf",

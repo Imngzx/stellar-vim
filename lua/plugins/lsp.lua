@@ -95,8 +95,7 @@ return {
   },
 
   {
-    'https://github.com/DrKJeff16/lazydev.nvim',
-    version = 'fix/uri-deprecations',
+    'https://github.com/folke/lazydev.nvim',
     ft = 'lua',
     setup = function()
       -- finds types.yazi
