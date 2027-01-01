@@ -50,10 +50,11 @@ end
 -- PERF: changing picker due to powermode
 -- fzf during battery mode
 -- snacks during wall power mode
+require('libs.power').setup({ enable_auto_switch = true })
+
 vim.api.nvim_create_autocmd('UIEnter', {
   once = true,
   callback = function()
-    require('libs.power').setup({ enable_auto_switch = true })
     require('custom.session').setup()
   end,
 })

@@ -19,6 +19,7 @@ M.config = {
 }
 
 local _is_ac = M.config.default_to_ac
+local _last_detected_ac = _is_ac
 local cache_loaded = false
 local windows_ffi
 local windows_status
@@ -33,13 +34,15 @@ end
 
 local function read_cache_fast()
   cache_loaded = true
+  _is_ac = M.config.default_to_ac
   local path = get_cache_path()
   local fd = uv.fs_open(path, 'r', 438)
-  if not fd then return end
-
-  local data = uv.fs_read(fd, 2, 0)
-  uv.fs_close(fd)
-  if data then _is_ac = data:byte(1) == 49 end
+  if fd then
+    local data = uv.fs_read(fd, 2, 0)
+    uv.fs_close(fd)
+    if data then _is_ac = data:byte(1) == 49 end
+  end
+  _last_detected_ac = _is_ac
 end
 
 ---@async
@@ -54,8 +57,9 @@ local function read_power_file(path)
 end
 
 local function write_cache(actual_ac)
+  local path = get_cache_path()
   async.run('power-cache-write', function()
-    local open_err, fd = fs_open(cache_path, 'w', 438)
+    local open_err, fd = fs_open(path, 'w', 438)
     if open_err or not fd then return end
 
     fs_write(fd, actual_ac and '1' or '0', -1)
@@ -64,9 +68,11 @@ local function write_cache(actual_ac)
 end
 
 local function verify_and_notify(actual_ac)
-  if actual_ac == _is_ac then return end
+  if actual_ac == _last_detected_ac then return end
 
-  _is_ac = actual_ac
+  -- Keep _is_ac frozen for the current session so VimEnter and VeryLazy
+  -- plugins always see the same picker mode; the cache takes effect on restart.
+  _last_detected_ac = actual_ac
   write_cache(actual_ac)
 
   local msg = actual_ac
@@ -150,21 +156,35 @@ function M.setup(opts)
       M.config[key] = value
     end
   end
+
+  local group = api.nvim_create_augroup('LibPowerStateCheck', { clear = true })
   if not M.config.enable_auto_switch then return end
 
-  if not cache_loaded then read_cache_fast() end
+  local function start_monitor()
+    if not cache_loaded then read_cache_fast() end
 
-  local utils = require('libs.utils')
-  local checker = utils.is_penguin() and check_linux
-    or utils.is_windows() and check_windows
-    or utils.is_mac() and check_mac or function() end
+    local utils = require('libs.utils')
+    local checker = utils.is_penguin() and check_linux
+      or utils.is_windows() and check_windows
+      or utils.is_mac() and check_mac or function() end
 
-  checker()
+    checker()
 
-  api.nvim_create_autocmd('FocusGained', {
-    group = api.nvim_create_augroup('LibPowerStateCheck', { clear = true }),
-    callback = checker,
-  })
+    api.nvim_create_autocmd('FocusGained', {
+      group = group,
+      callback = checker,
+    })
+  end
+
+  if vim.v.vim_did_enter == 1 then
+    start_monitor()
+  else
+    api.nvim_create_autocmd('UIEnter', {
+      group = group,
+      once = true,
+      callback = start_monitor,
+    })
+  end
 end
 
 return M
